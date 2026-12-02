@@ -1,0 +1,846 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Workflow Automation System{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="animated-bg hero-full text-white reveal position-relative overflow-hidden">
+  <div class="container text-center" style="max-width:820px">
+    <a href="javascript:history.back()" class="back-arrow">&#8592;</a>
+
+    <span class="blog-tag text-white opacity-75">Enterprise AI Automation</span>
+    <h1 class="fw-bold display-5 mt-3">
+      AI Workflow Automation System
+    </h1>
+    <p class="mt-3 opacity-75">
+      Streamlined enterprise workflows using AI to automate repetitive operational
+      tasks, reduce errors, and improve execution speed.
+    </p>
+  </div>
+</section>
+
+<!-- ================= PROJECT SNAPSHOT ================= -->
+<section class="container py-5 reveal">
+  <div class="row g-4 align-items-start">
+
+    <div class="col-md-6">
+  <h3 class="fw-bold mb-3">Project Snapshot</h3>
+  <p class="text-muted">
+    A completed enterprise-grade AI automation system designed to orchestrate
+    complex internal workflows, improve visibility, and eliminate manual
+    inefficiencies.
+  </p>
+  <p class="text-muted">
+    The project was commissioned to optimize operations across multiple departments,
+    reduce bottlenecks, and increase throughput without increasing headcount. It
+    involved analyzing existing processes, identifying repetitive tasks, and designing
+    AI-driven solutions to automate approvals, routing, and monitoring.
+  </p>
+  <p class="text-muted">
+    By combining intelligent task orchestration with real-time dashboards, the system
+    enabled leadership to make informed decisions quickly, improved compliance
+    tracking, and provided a foundation for scaling automation across other
+    operational domains.
+  </p>
+</div>
+
+    <div class="col-md-6">
+      <div class="snapshot-grid">
+        <div><strong>Client Type</strong><span>Enterprise (Confidential)</span></div>
+        <div><strong>Industry</strong><span>Enterprise Operations</span></div>
+        <div><strong>Timeline</strong><span>8 Weeks</span></div>
+        <div><strong>Role</strong><span>AI Architect & System Designer</span></div>
+        <div><strong>Scope</strong><span>Workflow orchestration, approvals, reporting</span></div>
+        <div><strong>Tech Stack</strong><span>Python, AI Models, Automation Engine, Dashboards</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= PROBLEM / SOLUTION / OUTCOME ================= -->
+<section class="container py-3 reveal">
+  <h3 class="fw-bold mb-5 text-center">Problem → Solution → Outcome</h3>
+
+  <div class="story-block-card">
+    <h5>The Problem</h5>
+    <p>
+      The organization relied heavily on fragmented, manual workflows across multiple departments.
+      Approval processes were slow, handoffs lacked accountability, and leadership had limited
+      visibility into operational bottlenecks. Manual data handling increased error rates and
+      operational risk, often delaying critical business decisions.
+    </p>
+  </div>
+
+  <div class="story-block-card">
+    <h5>The Solution</h5>
+    <p>
+      I designed and implemented a centralized AI-driven workflow automation platform.
+      The system orchestrates tasks end-to-end, applies intelligent decision logic,
+      dynamically routes approvals, and provides real-time monitoring through a unified dashboard.
+      By automating repetitive processes, teams could focus on higher-value work while maintaining
+      compliance and traceability.
+    </p>
+  </div>
+
+  <div class="story-block-card">
+    <h5>The Outcome</h5>
+    <p>
+      The solution significantly reduced manual workload, accelerated approvals, and improved
+      operational accuracy. Teams gained full visibility into workflow execution, while leadership
+      could scale operations confidently without increasing overhead. Overall, the project
+      delivered measurable improvements in efficiency, reliability, and compliance across the enterprise.
+    </p>
+  </div>
+</section>
+
+
+
+<!-- ================= SYSTEM ARCHITECTURE DIAGRAM (BIG BOX) ================= -->
+<section class="container py-1 reveal">
+  <h3 class="fw-bold mb-4">System Architecture (High-Level)</h3>
+
+  <div class="arch-big-box">
+    <img src="{{ url_for('static', filename='images/placeholder.png') }}" alt="System Architecture Diagram">
+
+    <div class="arch-description mt-3 text-muted">
+      <p>
+        The AI Workflow Automation System integrates multiple operational data sources into a centralized platform. Incoming events are processed through an AI decision layer, which applies business rules and intelligent logic to route tasks efficiently.
+      </p>
+      <p>
+        Human users interact with the system via a unified dashboard, which displays real-time status of workflows, pending approvals, and bottlenecks. Automated notifications ensure tasks are addressed promptly while maintaining compliance oversight.
+      </p>
+      <p>
+        This architecture enables scalable automation across departments, reduces manual errors, and provides leaders with actionable insights. The combination of AI-driven decision making and human-in-the-loop checkpoints ensures both speed and accountability.
+      </p>
+      <ul>
+        <li><strong>Data Sources:</strong> ERP, CRM, and operational tools</li>
+        <li><strong>AI Layer:</strong> Decision engine and predictive routing</li>
+        <li><strong>Task Routing:</strong> Automatic assignment to stakeholders based on context and priority</li>
+        <li><strong>Monitoring & Reporting:</strong> Real-time dashboards with audit logs</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- ================= KEY FEATURES ================= -->
+<section class="container py-2 reveal">
+  <h3 class="fw-bold mb-5 text-center">Key Capabilities Delivered</h3>
+
+  <div class="feature-outcomes">
+    <div class="feature-card">
+      <h5>Intelligent Approval Routing</h5>
+      <p>
+        Tasks are automatically assigned to the right decision-makers based on context,
+        priority, and business rules, reducing bottlenecks and increasing efficiency.
+      </p>
+    </div>
+    <div class="feature-card">
+      <h5>Real-Time Operational Visibility</h5>
+      <p>
+        Managers can monitor workflow status instantly, track progress across teams,
+        and identify potential bottlenecks before they escalate.
+      </p>
+    </div>
+    <div class="feature-card">
+      <h5>Error Reduction & Validation</h5>
+      <p>
+        AI-driven validation minimizes manual errors, improves compliance accuracy,
+        and ensures operational reliability across departments.
+      </p>
+    </div>
+    <div class="feature-card">
+      <h5>Scalable Automation Framework</h5>
+      <p>
+        Designed to expand across teams and departments without disrupting existing
+        operations, allowing future growth and integration with other systems.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ================= CHALLENGES & TRADE-OFFS ================= -->
+<section class="container py-4 reveal">
+
+  <div class="challenges-block">
+
+    <h3 class="section-heading">Challenges & Trade-Offs</h3>
+
+    <div class="challenge-item">
+      <h6 class="challenge-title">System Integration Complexity</h6>
+      <p>
+        One of the primary challenges was integrating the automation layer with
+        existing enterprise systems that were not originally designed for
+        orchestration. Data formats, authentication methods, and operational
+        constraints varied across platforms, requiring a flexible and modular
+        integration approach.
+      </p>
+    </div>
+
+    <div class="challenge-item">
+      <h6 class="challenge-title">Balancing Automation and Human Oversight</h6>
+      <p>
+        Fully automating decision-making introduced risks in scenarios requiring
+        contextual judgment. The system needed to move fast while still allowing
+        human intervention at critical points to maintain accountability and
+        operational trust.
+      </p>
+    </div>
+
+    <div class="challenge-item">
+      <h6 class="challenge-title">Reliability at Scale</h6>
+      <p>
+        As workflow volume increased, ensuring consistent performance and fault
+        tolerance became essential. The architecture had to support continuous
+        execution without degradation, even during peak operational loads.
+      </p>
+    </div>
+
+    <div class="solution-summary">
+      <h6 class="challenge-title">How These Challenges Were Addressed</h6>
+      <p>
+        A modular system design allowed integrations to evolve independently without
+        impacting core workflow logic. Human-in-the-loop checkpoints were introduced
+        at key decision stages, preserving oversight without slowing execution.
+        Continuous monitoring and optimization ensured reliability as usage scaled
+        across teams and departments.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================= BUSINESS IMPACT ================= -->
+<section class="container py-6 reveal impact-section">
+  <h3 class="fw-bold mb-3">Business Impact</h3>
+  <p class="impact-intro">
+    Measurable operational gains delivered through intelligent automation and workflow orchestration.
+  </p>
+
+  <div class="feature-outcomes impact-grid">
+    <div>
+      <strong>35%</strong>
+      <p>
+        Faster end-to-end workflow execution by eliminating manual handoffs and automating approval logic across departments.
+      </p>
+    </div>
+
+    <div>
+      <strong>50%</strong>
+      <p>
+        Reduction in manual operational steps through AI-driven routing, validation, and task orchestration.
+      </p>
+    </div>
+
+    <div>
+      <strong>24/7</strong>
+      <p>
+        Continuous automated processing with full audit visibility and exception handling without human intervention.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+<!-- ================= STYLES ================= -->
+ <style>
+/* ================= BACK ARROW ================= */
+.back-arrow {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  font-size: 1.8rem;
+  color: #fff;
+  background: rgba(0,0,0,0.3);
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.back-arrow:hover {
+  background: rgba(0,0,0,0.5);
+  transform: translateX(-2px);
+}
+
+/* ================= HERO ================= */
+.hero-full {
+  min-height: 58vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-full::after {
+  content:"";
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:120px;
+  background:linear-gradient(to bottom,transparent,#fff);
+}
+
+.animated-bg {
+  background: linear-gradient(-45deg,#4a90e2,#50e3c2,#9013fe,#f5a623);
+  background-size:400% 400%;
+  animation:gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+/* ================= REVEAL ANIMATION ================= */
+.reveal {
+  opacity:0;
+  transform:translateY(32px);
+  transition:.8s ease;
+}
+.reveal.active {
+  opacity:1;
+  transform:none;
+}
+
+/* ================= CONTAINER DEFAULT ================= */
+.container {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===============================
+   GLOBAL SECTION RHYTHM
+================================ */
+section.container {
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+@media (max-width: 768px) {
+  section.container {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* Section headings spacing */
+section h3 {
+  margin-bottom: 1.75rem;
+  letter-spacing: -0.015em;
+}
+
+/* ===============================
+   SECTION TRANSITION SOFTENER
+================================ */
+section.container:not(:first-of-type) {
+  position: relative;
+}
+
+section.container:not(:first-of-type)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(0,0,0,0.08),
+    transparent
+  );
+}
+
+/* ===============================
+   CONTENT WIDTH CONSISTENCY
+================================ */
+.story-block,
+.feature-card,
+.arch-big-box,
+.snapshot-grid {
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===============================
+   PROJECT SNAPSHOT GRID
+================================ */
+.snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 1.75rem;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+  justify-content: center;
+}
+
+.snapshot-grid div strong {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin-bottom: 0.25rem;
+}
+
+.snapshot-grid div span {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #111827;
+}
+
+/* Text column tightening */
+.project-snapshot-text p {
+  margin-bottom: 0.9rem;
+  line-height: 1.65;
+}
+
+.project-snapshot-text p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .snapshot-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===============================
+   PROBLEM / SOLUTION / OUTCOME (CARD STYLE)
+================================ */
+.story-block-card {
+  background: #f9fafb; /* subtle gray background */
+  border-left: 5px solid #6366f1; /* accent bar */
+  border-radius: 1.25rem;
+  padding: 2rem 2.5rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  text-align: justify;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.story-block-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+.story-block-card h5 {
+  font-weight: 600;
+  font-size: 1.3rem;
+  color: #111827;
+  margin-bottom: 1rem;
+}
+
+.story-block-card p {
+  line-height: 1.75;
+  color: #4b5563;
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .story-block-card {
+    padding: 1.5rem 1.8rem;
+    border-left-width: 4px;
+  }
+}
+
+
+
+
+/* ===============================
+   ARCHITECTURE BIG BOX
+================================ */
+.arch-big-box {
+  background: #fff;
+  border-radius: 1.5rem;
+  padding: 2rem 2.5rem;
+  max-width: 1000px;
+  margin: 0 auto 3rem auto; /* center horizontally and add bottom spacing */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  align-items: left;
+}
+
+.arch-big-box img {
+  width: 100%;
+  height: auto; /* keep original aspect ratio */
+  object-fit: contain;
+  border-radius: 1rem;
+  display: block;
+  margin-bottom: 1.5rem; /* spacing between image and text */
+}
+
+/* Architecture description text */
+.arch-big-box .arch-description {
+  text-align: left;      /* left align the text */
+  text-align: justify;    /* justify for neat edges */
+  color: #4b5563;         /* softer gray color */
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.arch-big-box .arch-description ul {
+  padding-left: 1.25rem;  /* indent bullets */
+  margin-top: 1rem;
+}
+
+.arch-big-box .arch-description ul li {
+  margin-bottom: 0.5rem;
+}
+
+
+/* ===============================
+   FEATURES SECTION (SUBTLE CONTRAST)
+================================ */
+.features-section {
+  background: #f9fafb;
+  border-radius: 2.5rem;
+  margin: 4rem 0;
+}
+
+/* ===============================
+   FEATURE GRID
+================================ */
+.feature-outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+}
+
+/* ===============================
+   FEATURE CARD – FINAL
+================================ */
+.feature-card {
+  background: #ffffff;
+  border-radius: 2rem;
+  padding: 2.25rem 2.25rem 2.25rem 2.75rem;
+  position: relative;
+  box-shadow: 0 14px 34px rgba(0,0,0,0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Vertical accent */
+.feature-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.75rem;
+  width: 4px;
+  height: calc(100% - 3.5rem);
+  background: linear-gradient(180deg, #6366f1, #4f46e5);
+  border-radius: 4px;
+  opacity: 0.9;
+}
+
+/* Hover – restrained */
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 28px 60px rgba(0,0,0,0.1);
+}
+
+/* Typography */
+.feature-card h5 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.feature-card p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: #475569;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .features-section {
+    border-radius: 1.75rem;
+  }
+
+  .feature-card {
+    padding: 1.9rem 1.75rem 1.9rem 2.25rem;
+  }
+}
+
+
+/* ===============================
+   CHALLENGES & TRADE-OFFS
+================================ */
+.challenges-block {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.challenge-item {
+  margin-bottom: 2.25rem;
+}
+
+.challenge-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #111827;
+  letter-spacing: -0.01em;
+}
+
+.challenge-item p {
+  line-height: 1.7;
+  color: #374151;
+  margin-bottom: 0;
+}
+
+/* Final solution paragraph emphasis */
+.solution-summary {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(0,0,0,0.08);
+}
+
+.solution-summary p {
+  line-height: 1.7;
+  color: #374151;
+}
+
+/* Responsive tightening */
+@media (max-width: 768px) {
+  .challenge-item {
+    margin-bottom: 1.75rem;
+  }
+
+  .solution-summary {
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+  }
+}
+/* ===============================
+   SECTION HEADING (CASE STUDY STYLE)
+================================ */
+.section-heading {
+  font-weight: 700;
+  margin-bottom: 2.25rem;
+  color: #111827;
+  letter-spacing: -0.02em;
+  max-width: 900px;
+  text-align: left;
+}
+
+/* Slightly tighter on mobile */
+@media (max-width: 768px) {
+  .section-heading {
+    margin-bottom: 1.75rem;
+  }
+}
+
+/* ===============================
+   BUSINESS IMPACT (REFINED)
+================================ */
+/* Executive one-liner */
+.impact-intro {
+  max-width: 720px;
+  margin-bottom: 2rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #6b7280;
+}
+
+/* Reuse feature-outcomes card style for impact grid */
+.impact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.impact-grid div {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 1.75rem;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+  line-height: 1.6;
+}
+
+.impact-grid div strong {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #111827;
+}
+
+.impact-grid div p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+/* Mobile adjustment */
+@media (max-width: 768px) {
+  .impact-grid {
+    gap: 1.5rem;
+  }
+}
+
+
+/* ===============================
+   CTA SECTION
+================================ */
+.btn-gradient {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(79,70,229,0.4);
+}
+
+/* ===============================
+   RELATED PORTFOLIO (BLOG CARD)
+================================ */
+.portfolio-item .blog-card {
+  background: #fff;
+  border-radius: 1.5rem;
+  box-shadow: 0 12px 30px rgba(0,0,0,.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform .35s ease, box-shadow .35s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.portfolio-item .blog-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 70px rgba(0,0,0,.18);
+}
+
+.portfolio-item .blog-image {
+  height: 200px;
+  overflow: hidden;
+  border-radius: 1.5rem 1.5rem 0 0;
+}
+
+.portfolio-item .blog-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.portfolio-item .blog-card:hover .blog-image img {
+  transform: scale(1.08);
+}
+
+.portfolio-item .blog-content {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.portfolio-item .blog-tag {
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-weight: 600;
+  color: #4F46E5;
+}
+
+.portfolio-item .blog-content h5 {
+  font-size: 1rem;
+  line-height: 1.4;
+  margin: .5rem 0;
+  font-weight: 700;
+  color: #111827;
+}
+
+.portfolio-item .blog-content p {
+  font-size: .85rem;
+  color: #555;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.portfolio-item .blog-link {
+  font-size: .85rem;
+  font-weight: 600;
+  color: #4F46E5;
+  margin-top: auto;
+  text-decoration: none;
+  transition: color .3s ease, transform .3s ease;
+}
+
+.portfolio-item .blog-link:hover {
+  color: #2563EB;
+  transform: translateX(4px);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 992px) {
+  .portfolio-item .blog-image { height: 180px; }
+}
+
+@media (max-width: 576px) {
+  .hero-full { min-height:48vh; border-radius:1rem; }
+  .blog-meta { flex-direction:column; align-items:flex-start; }
+  .portfolio-item .blog-image { height: 150px; }
+  .portfolio-item .blog-content h5 { font-size: .95rem; }
+  .portfolio-item .blog-content p { font-size: .75rem; }
+  .portfolio-item .blog-link { font-size: .75rem; }
+}
+
+</style>
+
+<!-- ================= SCRIPTS ================= -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry,i) => {
+      if(entry.isIntersecting){
+        setTimeout(() => { entry.target.classList.add('active'); }, i*120);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold:0.15 });
+  reveals.forEach(el => observer.observe(el));
+});
+</script>
+
+{% endblock %}

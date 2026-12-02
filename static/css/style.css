@@ -1,0 +1,234 @@
+/* ===============================
+   NAVBAR THEME (DESKTOP)
+================================ */
+.navbar-theme {
+  background: linear-gradient(135deg, #4F46E5, #3B82F6);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.navbar-theme .navbar-brand {
+  font-weight: 700;
+  font-size: 1.45rem;
+  color: #E0E7FF;
+}
+
+/* Nav links */
+.navbar-theme .nav-link {
+  color: #C7D2FE;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 0.5rem 0.9rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.navbar-theme .nav-link:hover,
+.navbar-theme .nav-link.active {
+  color: #FFFFFF;
+}
+
+/* ===============================
+   ADMIN LINK (DESKTOP)
+================================ */
+.admin-link {
+  padding: 0.5rem;
+}
+
+.admin-link i {
+  font-size: 1.8rem;
+  color: #E0E7FF;
+}
+
+.admin-link:hover i {
+  color: #FFFFFF;
+}
+
+/* ===============================
+   MOBILE RIGHT DRAWER (HALF) WITH ACTIVE LEFT HIGHLIGHT
+================================ */
+@media (max-width: 991px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Overlay */
+  .mobile-overlay {
+    position: fixed;
+    top: 61px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 56px);
+    background: rgba(0,0,0,0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 1040;
+  }
+
+  .mobile-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Drawer (HALF WIDTH – STABLE) */
+  .navbar-collapse {
+    position: fixed;
+    top: 61px;
+    right: 0;
+    width: 50vw;
+    max-width: 320px;
+    height: calc(100% - 56px);
+
+    background: rgba(15, 23, 42, 0.97);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow: -6px 0 20px rgba(0,0,0,0.45);
+    padding: 1.5rem 1rem;
+
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start; /* Align links to the left for highlight */
+    gap: 0.75rem;
+
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 1050;
+
+    height: calc(100% - 56px) !important;
+  }
+
+  .navbar-collapse.show {
+    transform: translateX(0);
+  }
+
+  /* Nav items */
+  .navbar-nav {
+    width: 100%;
+    text-align: left;
+    padding-left: 0.5rem; /* small padding for left highlight */
+  }
+
+  .navbar-theme .nav-link {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 0.7rem 1rem;
+    color: #E5E7EB;
+    border-radius: 0.5rem;
+    justify-content: flex-start;
+    position: relative;
+    transition: all 0.25s ease;
+  }
+
+  /* Active page left highlight */
+  .navbar-theme .nav-link.active {
+    background: rgba(79,70,229,0.3);
+    border-left: 4px solid #4F46E5; /* left side highlight */
+    padding-left: 0.85rem; /* adjust for border */
+    color: #FFFFFF;
+  }
+
+  .navbar-theme .nav-link:hover:not(.active) {
+    background: rgba(79,70,229,0.18);
+    color: #FFFFFF;
+  }
+
+  /* ===============================
+     ADMIN (MOBILE = TEXT)
+  ================================ */
+  .admin-link {
+    width: 100%;
+    justify-content: flex-start;
+    font-size: 1.1rem;
+    font-weight: 500;
+    padding: 0.75rem 1rem;
+    background: transparent;
+    border-radius: 0.6rem;
+    color: #E0E7FF;
+    position: relative;
+  }
+
+  .admin-link.active {
+    background: rgba(79,70,229,0.3);
+    border-left: 4px solid #4F46E5;
+    padding-left: 0.85rem;
+    color: #FFFFFF;
+  }
+
+  .admin-link:hover:not(.active) {
+    background: rgba(79,70,229,0.35);
+    color: #FFFFFF;
+  }
+
+  /* Burger */
+  .navbar-toggler {
+    border: none;
+    background: transparent;
+    z-index: 1100;
+  }
+
+  .navbar-toggler:focus {
+    box-shadow: none;
+  }
+
+  .navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+  }
+}
+
+/* ===============================
+   FOOTER THEME
+================================ */
+.footer-theme {
+  background: linear-gradient(135deg, #4F46E5, #3B82F6);
+  color: #E0E7FF;
+  box-shadow: 0 -6px 20px rgba(0,0,0,0.15);
+}
+
+.footer-brand {
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.footer-text {
+  color: #C7D2FE;
+}
+
+.footer-link {
+  color: #E0E7FF;
+  margin: 0 0.6rem;
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+
+.footer-link:hover {
+  opacity: 0.85;
+  color: #FFFFFF;
+}
+
+/* Mobile spacing */
+@media (max-width: 576px) {
+  .footer-link {
+    display: inline-block;
+    margin: 0.3rem 0.5rem;
+  }
+}
+
+.admin-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #0f172a;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  z-index: 1030;
+}
+
+.admin-footer-text {
+  font-size: 13px;
+  color: #9ca3af;
+  letter-spacing: 0.3px;
+}

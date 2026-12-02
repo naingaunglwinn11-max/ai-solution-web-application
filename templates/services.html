@@ -1,0 +1,574 @@
+{% extends 'base.html' %}
+
+{% block title %}Services - AI Solutions{% endblock %}
+
+{% block content %}
+
+<!-- ================= Animated Gradient Hero ================= -->
+<section class="animated-hero hero-full text-white text-center reveal position-relative overflow-hidden">
+  <div class="container d-flex flex-column justify-content-center align-items-center text-center" style="max-width:720px">
+    <h1 class="fw-bold display-4">Our Services</h1>
+    <p class="fs-5 mt-3 opacity-75">Discover how we help businesses innovate with AI</p>
+  </div>
+</section>
+
+<!-- ================= Service Cards (3 per row, blog-card style) ================= -->
+<section class="position-relative py-5 reveal">
+
+  <!-- Section Header -->
+  <h2 class="section-title text-center mb-3">Our AI Solutions</h2>
+  <p class="section-subtitle text-muted mb-5">
+    Discover how our AI services help businesses streamline operations, make smarter decisions,
+    and drive growth with intelligent, tailored solutions.
+  </p>
+
+  <!-- Floating shapes -->
+  <div class="shape"></div>
+  <div class="shape"></div>
+  <div class="shape"></div>
+
+  <!-- Cards Container -->
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+
+      <!-- Service Card 1 -->
+      <div class="col-12 col-sm-6 col-md-4 d-flex">
+        <div class="service-card reveal w-100">
+          <div class="blog-image">
+            <img src="{{ url_for('static', filename='images/placeholder.png') }}" alt="AI Workflow Automation">
+          </div>
+          <div class="blog-content">
+            <h3>AI Workflow Automation</h3>
+            <p>
+              Optimize your daily operations by automating repetitive tasks. Our AI solutions handle
+              data processing, reporting, and routine workflows, freeing your team to focus on strategic priorities.
+            </p>
+<a href="{{ url_for('service_details') }}" class="learn-more-btn">Learn more </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Card 2 -->
+      <div class="col-12 col-sm-6 col-md-4 d-flex">
+        <div class="service-card reveal w-100">
+          <div class="blog-image">
+            <img src="{{ url_for('static', filename='images/placeholder.png') }}" alt="Intelligent Virtual Assistants">
+          </div>
+          <div class="blog-content">
+            <h3>Intelligent Virtual Assistants</h3>
+            <p>
+              Enhance customer and employee support with AI-driven assistants. They provide instant answers,
+              reduce response times, and improve satisfaction without adding headcount.
+            </p>
+            <a href="#" class="learn-more-btn">Learn more </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Card 3 -->
+      <div class="col-12 col-sm-6 col-md-4 d-flex">
+        <div class="service-card reveal w-100">
+          <div class="blog-image">
+            <img src="{{ url_for('static', filename='images/placeholder.png') }}" alt="Rapid AI Prototyping">
+          </div>
+          <div class="blog-content">
+            <h3>Rapid AI Prototyping</h3>
+            <p>
+              Test and validate AI concepts quickly. Our prototyping services allow you to experiment
+              with innovative ideas at low cost, reducing time-to-market for new solutions.
+            </p>
+            <a href="#" class="learn-more-btn">Learn more </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Card 4 -->
+      <div class="col-12 col-sm-6 col-md-4 d-flex">
+        <div class="service-card reveal w-100">
+          <div class="blog-image">
+            <img src="{{ url_for('static', filename='images/placeholder.png') }}" alt="Secure AI Systems">
+          </div>
+          <div class="blog-content">
+            <h3>Secure AI Systems</h3>
+            <p>
+              Protect your data and systems with enterprise-grade security built into every AI solution.
+              Compliance-ready architectures ensure your operations remain safe and trustworthy.
+            </p>
+            <a href="#" class="learn-more-btn">Learn more </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Card 5 -->
+      <div class="col-12 col-sm-6 col-md-4 d-flex">
+        <div class="service-card reveal w-100">
+          <div class="blog-image">
+            <img src="{{ url_for('static', filename='images/placeholder.png') }}" alt="Data Analytics & Insights">
+          </div>
+          <div class="blog-content">
+            <h3>Data Analytics & Insights</h3>
+            <p>
+              Make smarter decisions with AI-powered analytics. Transform raw data into actionable insights,
+              forecast trends, and optimize business performance with confidence.
+            </p>
+            <a href="#" class="learn-more-btn">Learn more </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service Card 6 -->
+      <div class="col-12 col-sm-6 col-md-4 d-flex">
+        <div class="service-card reveal w-100">
+          <div class="blog-image">
+            <img src="{{ url_for('static', filename='images/placeholder.png') }}" alt="AI Integration & Deployment">
+          </div>
+          <div class="blog-content">
+            <h3>AI Integration & Deployment</h3>
+            <p>
+              Seamlessly integrate AI into your existing systems. We ensure smooth deployment, optimization,
+              and monitoring so your AI delivers measurable results from day one.
+            </p>
+            <a href="#" class="learn-more-btn">Learn more </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ================= Why Choose Us (Gradient BG) ================= -->
+<section class="animated-hero py-5 text-white reveal">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">Why Choose AI-Solutions?</h2>
+    <div class="row justify-content-center flex-nowrap flex-md-wrap">
+      <div class="col-md-4 mb-4">
+        <div class="rounded-box p-4" style="background:rgba(255,255,255,0.1);">
+          <i class="bi bi-lightning-charge-fill fs-1"></i>
+          <h5 class="mt-3 fw-bold">Fast Prototyping</h5>
+          <p>Test ideas quickly and cost-effectively with scalable AI prototypes.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="rounded-box p-4" style="background:rgba(255,255,255,0.1);">
+          <i class="bi bi-shield-lock-fill fs-1"></i>
+          <h5 class="mt-3 fw-bold">Secure Systems</h5>
+          <p>Enterprise-grade security ensures data protection and compliance.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="rounded-box p-4" style="background:rgba(255,255,255,0.1);">
+          <i class="bi bi-people-fill fs-1"></i>
+          <h5 class="mt-3 fw-bold">User-Focused</h5>
+          <p>AI solutions designed to support employees and enhance productivity.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- ================= CTA Section ================= -->
+<section class="cta-section reveal">
+  <h3>Ready to Upgrade Your Business with AI?</h3>
+  <p>Contact us today to see how our AI solutions can transform your operations.</p>
+  <a href="{{ url_for('contact') }}" class="btn-gradient">Get Started</a>
+</section>
+
+
+<!-- ================= PAGE CSS ================= -->
+<style>
+
+/* =====================================================
+   GLOBAL RESET & SAFETY
+===================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* =====================================================
+   GRADIENT ANIMATION
+===================================================== */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+.hero-full {
+  min-height: clamp(45vh, 60vh, 70vh);
+  padding: clamp(1.5rem, 4vw, 3rem) 1rem;
+  border-radius: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero-full::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(60px, 12vh, 120px);
+  background: linear-gradient(to bottom, transparent, #fff);
+}
+
+.hero-full h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.2;
+}
+
+.hero-full p {
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  opacity: .85;
+}
+
+/* Layer safety */
+.hero-full > * {
+  position: relative;
+  z-index: 2;
+}
+
+.shape {
+  z-index: 1;
+}
+
+/* =====================================================
+   ANIMATED BACKGROUNDS
+===================================================== */
+.animated-bg,
+.animated-hero {
+  background: linear-gradient(-45deg,#4a90e2,#50e3c2,#9013fe,#f5a623);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  border-radius: 1.5rem;
+}
+
+/* =====================================================
+   FLOATING SHAPES
+===================================================== */
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(74,144,226,.1);
+  animation: float 10s ease-in-out infinite;
+  z-index: 0;
+}
+
+.shape:nth-child(1){width:80px;height:80px;top:10%;left:20%}
+.shape:nth-child(2){width:50px;height:50px;top:20%;left:70%;animation-duration:12s}
+.shape:nth-child(3){width:100px;height:100px;top:50%;left:30%;animation-duration:15s}
+
+@keyframes float {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(15px,-15px); }
+  100% { transform: translate(0,0); }
+}
+
+/* =====================================================
+   SECTION TITLES
+===================================================== */
+.section-title {
+  font-size: clamp(1.9rem, 4vw, 2.4rem);
+  font-weight: 700;
+  text-align: center;
+  color: #111827;
+}
+
+.section-subtitle {
+  font-size: clamp(.95rem, 2.4vw, 1rem);
+  max-width: 720px;
+  margin: 0 auto 3rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+/* =====================================================
+   SERVICE CARDS
+===================================================== */
+.service-card {
+  background: #fff;
+  border-radius: 1.5rem;
+  box-shadow: 0 12px 28px rgba(0,0,0,.08);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 70px rgba(0,0,0,.18);
+}
+
+.service-card img {
+  width: 100%;
+  height: clamp(150px, 25vw, 200px);
+  object-fit: cover;
+  border-radius: 1.5rem 1.5rem 0 0;
+  transition: transform .4s ease;
+}
+
+.service-card:hover img {
+  transform: scale(1.07);
+}
+
+.service-card h3 {
+  font-size: clamp(.95rem, 2.5vw, 1.1rem);
+  font-weight: 700;
+  margin: .75rem 0 .5rem;
+}
+
+.service-card p {
+  font-size: clamp(.85rem, 2.4vw, .95rem);
+  line-height: 1.5;
+  color: #555;
+  flex-grow: 1;
+}
+
+/* =====================================================
+   LEARN MORE
+===================================================== */
+.learn-more-btn {
+  font-size: clamp(.8rem, 2vw, .9rem);
+  font-weight: 600;
+  color: #4F46E5;
+  text-decoration: none;
+  margin-top: auto;
+  display: inline-flex;
+  gap: .35rem;
+  transition: transform .3s ease;
+}
+
+.learn-more-btn::after {
+  content: "→";
+}
+
+.learn-more-btn:hover {
+  transform: translateX(4px);
+}
+
+/* =====================================================
+   GRID STABILITY
+===================================================== */
+.row.g-4 {
+  row-gap: 2.5rem;
+  justify-content: center;
+}
+
+.row.g-4 > div {
+  display: flex;
+}
+
+/* =====================================================
+   WHY CHOOSE US
+===================================================== */
+.rounded-box {
+  border-radius: 1.5rem;
+  padding: 2rem;
+  max-width: 400px;
+  margin: auto;
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.rounded-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 32px rgba(0,0,0,.1);
+}
+
+/* =====================================================
+   INNOVATORS
+===================================================== */
+.innovator-circle {
+  width: clamp(140px, 30vw, 200px);
+  height: clamp(140px, 30vw, 200px);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #4a90e2;
+  box-shadow: 0 12px 28px rgba(0,0,0,.15);
+  transition: transform .4s ease;
+}
+
+.innovator-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.innovator-circle:hover {
+  transform: scale(1.05);
+}
+
+/* =====================================================
+   CTA
+===================================================== */
+
+.cta-section {
+  margin: 2rem auto;
+  max-width: 750px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border-radius: 1.25rem;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-section:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+.cta-section h3 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #111;
+}
+
+.cta-section p {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+.cta-section a {
+  font-size: 1.1rem;
+  padding: 0.7rem 2rem;
+  border-radius: 50px;
+  box-shadow: 0 0 6px rgba(255,255,255,0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+}
+
+.cta-section a:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #4F46E5, #3B82F6);
+  color: #fff;
+  font-weight: 500;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.7rem 2rem;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .cta-section {
+    padding: 1.5rem 1rem;
+  }
+
+  .cta-section h3 {
+    font-size: 1.6rem;
+  }
+
+  .cta-section p {
+    font-size: 1rem;
+  }
+
+  .cta-section a {
+    width: 100%;
+    display: block;
+    text-align: center;
+  }
+}
+
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: all .8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =====================================================
+   RESPONSIVE BREAKPOINTS
+===================================================== */
+
+/* Phones */
+@media (max-width: 576px) {
+  .cta-section { margin: 1.5rem 1rem; }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .service-card img { height: 160px; }
+}
+
+/* Fold devices */
+@media (max-width: 420px) {
+  .hero-full { min-height: 50vh; }
+  .service-card img { height: 150px; }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+</style>
+
+
+
+<!-- ================= SCROLL REVEAL SCRIPT ================= -->
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries=>{
+    entries.forEach((entry, i)=>{
+      if(entry.isIntersecting){
+        setTimeout(()=>entry.target.classList.add('active'), i*120);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.15});
+  reveals.forEach(el=>observer.observe(el));
+});
+</script>
+
+{% endblock %}

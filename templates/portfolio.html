@@ -1,0 +1,836 @@
+{% extends 'base.html' %}
+
+{% block title %}Portfolio - AI Solutions{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="animated-bg hero-full text-white reveal position-relative overflow-hidden">
+  <div class="container d-flex flex-column justify-content-center align-items-center text-center" style="max-width:720px">
+    <h1 class="fw-bold display-4">Portfolio</h1>
+    <p class="fs-5 mt-3 opacity-75">
+      Real-world AI solutions designed to automate operations, unlock insights,
+      and scale intelligent systems with measurable impact.
+    </p>
+  </div>
+</section>
+
+<!-- ================= INDUSTRIES WE SERVE ================= -->
+<section class="container py-2 reveal text-center">
+  <h2 class="fw-bold mb-4">Industries We Serve</h2>
+  <p class="text-muted mb-5">
+    We bring AI, analytics, and automation solutions to multiple sectors, helping businesses optimize operations and unlock actionable insights.
+  </p>
+
+  <div class="row g-4 justify-content-center">
+
+    <!-- Industry 1 -->
+    <div class="col-6 col-md-3 process-step">
+      <div class="industry-card">
+        <i class="fas fa-shopping-cart fa-3x mb-3"></i>
+        <h5 class="fw-bold mb-2">Retail & E-commerce</h5>
+        <p class="text-muted small">
+          Enhance customer experience, automate inventory, and predict trends with AI-powered tools.
+        </p>
+      </div>
+    </div>
+
+    <!-- Industry 2 -->
+    <div class="col-6 col-md-3 process-step">
+      <div class="industry-card">
+        <i class="fas fa-desktop fa-3x mb-3"></i>
+        <h5 class="fw-bold mb-2">Technology</h5>
+        <p class="text-muted small">
+          Implement intelligent solutions for software development, cloud integration, and IT automation.
+        </p>
+      </div>
+    </div>
+
+    <!-- Industry 3 -->
+    <div class="col-6 col-md-3 process-step">
+      <div class="industry-card">
+        <i class="fas fa-briefcase fa-3x mb-3"></i>
+        <h5 class="fw-bold mb-2">Finance & Banking</h5>
+        <p class="text-muted small">
+          Streamline processes, detect fraud, and gain predictive insights to optimize financial operations.
+        </p>
+      </div>
+    </div>
+
+    <!-- Industry 4 -->
+    <div class="col-6 col-md-3 process-step">
+      <div class="industry-card">
+        <i class="fas fa-heart fa-3x mb-3"></i>
+        <h5 class="fw-bold mb-2">Healthcare</h5>
+        <p class="text-muted small">
+          Automate patient workflows, enhance diagnostics, and improve operational efficiency with AI.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- ================= FILTER ================= -->
+<section class="container py-2 reveal text-center">
+  <div class="btn-group gap-2" role="group">
+    <button class="btn btn-outline-primary filter-btn active" data-filter="all">All</button>
+    <button class="btn btn-outline-primary filter-btn" data-filter="ai">AI</button>
+    <button class="btn btn-outline-primary filter-btn" data-filter="analytics">Analytics</button>
+    <button class="btn btn-outline-primary filter-btn" data-filter="automation">Automation</button>
+  </div>
+  <p class="text-muted mt-3">
+    Filter by solution type to explore how we apply AI across different business needs.
+  </p>
+</section>
+
+<!-- ================= PORTFOLIO GRID AS BLOG CARD ================= -->
+<section class="py-2 reveal">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+
+      <!-- AI Portfolio Items -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 portfolio-item" data-category="ai">
+        <div class="blog-card h-100">
+          <div class="blog-image">
+            <img src="{{ url_for('static', filename='images/placeholder.png') }}" alt="AI Workflow Automation System">
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">Artificial Intelligence</span>
+            <h5 class="fw-bold mt-2">AI Workflow Automation System</h5>
+            <p class="text-muted small">
+              Streamlined enterprise workflows using AI to automate repetitive operational tasks.
+            </p>
+            <a href="{{ url_for('portfolio_details') }}" class="blog-link">Learn More →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 portfolio-item" data-category="ai">
+        <div class="blog-card h-100">
+          <div class="blog-image">
+            <img src="{{ url_for('static', filename='images/placeholder.png') }}" alt="Intelligent Task Scheduler">
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">Artificial Intelligence</span>
+            <h5 class="fw-bold mt-2">Intelligent Task Scheduler</h5>
+            <p class="text-muted small">
+              AI-driven scheduling that optimizes task allocation and resource utilization.
+            </p>
+            <a href="{{ url_for('portfolio_details') }}" class="blog-link">Learn More →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 portfolio-item" data-category="ai">
+        <div class="blog-card h-100">
+          <div class="blog-image">
+            <img src="{{ url_for('static', filename='images/placeholder.png') }}" alt="AI Document Processing">
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">Artificial Intelligence</span>
+            <h5 class="fw-bold mt-2">AI Document Processing</h5>
+            <p class="text-muted small">
+              Automated extraction and analysis of data from structured and unstructured documents.
+            </p>
+            <a href="{{ url_for('portfolio_details') }}" class="blog-link">Learn More →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytics Portfolio Items -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 portfolio-item" data-category="analytics">
+        <div class="blog-card h-100">
+          <div class="blog-image">
+            <img src="{{ url_for('static', filename='images/placeholder.png') }}" alt="Predictive Analytics Dashboard">
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">Analytics</span>
+            <h5 class="fw-bold mt-2">Predictive Analytics Dashboard</h5>
+            <p class="text-muted small">
+              Transform raw data into actionable insights with real-time predictive models.
+            </p>
+            <a href="{{ url_for('portfolio_details') }}" class="blog-link">Learn More →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 portfolio-item" data-category="analytics">
+        <div class="blog-card h-100">
+          <div class="blog-image">
+            <img src="{{ url_for('static', filename='images/placeholder.png') }}" alt="Customer Insights Platform">
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">Analytics</span>
+            <h5 class="fw-bold mt-2">Customer Insights Platform</h5>
+            <p class="text-muted small">
+              Analyze customer behavior and preferences to drive engagement.
+            </p>
+            <a href="{{ url_for('portfolio_details') }}"class="blog-link">Learn More →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 portfolio-item" data-category="analytics">
+        <div class="blog-card h-100">
+          <div class="blog-image">
+            <img src="{{ url_for('static', filename='images/placeholder.png') }}" alt="Sales Forecasting Engine">
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">Analytics</span>
+            <h5 class="fw-bold mt-2">Sales Forecasting Engine</h5>
+            <p class="text-muted small">
+              Predictive modeling to optimize inventory and sales planning.
+            </p>
+            <a href="{{ url_for('portfolio_details') }}" class="blog-link">Learn More →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Automation Portfolio Items -->
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 portfolio-item" data-category="automation">
+        <div class="blog-card h-100">
+          <div class="blog-image">
+            <img src="{{ url_for('static', filename='images/placeholder.png') }}" alt="Intelligent Process Automation">
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">Automation</span>
+            <h5 class="fw-bold mt-2">Intelligent Process Automation</h5>
+            <p class="text-muted small">
+              Automate internal workflows using AI decision models and rules-based logic.
+            </p>
+            <a href="{{ url_for('portfolio_details') }}" class="blog-link">Learn More →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3 portfolio-item" data-category="automation">
+        <div class="blog-card h-100">
+          <div class="blog-image">
+            <img src="{{ url_for('static', filename='images/placeholder.png') }}" alt="Automated Approval System">
+          </div>
+          <div class="blog-content">
+            <span class="blog-tag">Automation</span>
+            <h5 class="fw-bold mt-2">Automated Approval System</h5>
+            <p class="text-muted small">
+              AI-driven approval workflows to accelerate decision-making and reduce bottlenecks.
+            </p>
+            <a href="{{ url_for('portfolio_details') }}" class="blog-link">Learn More →</a>
+          </div>
+        </div>
+      </div>
+
+
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- ================= PROCESS (ANIMATED LINE + STEPS) ================= -->
+<section class="container py-2 reveal">
+  <div class="text-center mb-5">
+    <h2 class="fw-bold">How We Work</h2>
+    <p class="text-muted">
+      A clear, structured process designed for speed, clarity, and scalable results.
+    </p>
+  </div>
+
+  <div class="process-wrapper position-relative">
+    <!-- Animated Line -->
+    <div class="process-line"></div>
+
+    <div class="row text-center g-4">
+      <div class="col-md-3 process-step">
+        <div class="service-card h-100">
+          <span class="process-number">1</span>
+          <h5 class="fw-bold mt-3">Discovery</h5>
+          <p class="text-muted small">
+            Understand objectives, data, and operational challenges.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-3 process-step">
+        <div class="service-card h-100">
+          <span class="process-number">2</span>
+          <h5 class="fw-bold mt-3">Strategy</h5>
+          <p class="text-muted small">
+            Design AI architecture and automation workflows.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-3 process-step">
+        <div class="service-card h-100">
+          <span class="process-number">3</span>
+          <h5 class="fw-bold mt-3">Build</h5>
+          <p class="text-muted small">
+            Develop, integrate, test, and deploy solutions.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-md-3 process-step">
+        <div class="service-card h-100">
+          <span class="process-number">4</span>
+          <h5 class="fw-bold mt-3">Optimize</h5>
+          <p class="text-muted small">
+            Monitor, improve performance, and scale systems.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+   <!-- Technology Stack -->
+  <div class="text-center mt-4">
+    <h5 class="fw-bold mb-2">Technologies Behind Our Solutions</h5>
+    <p class="text-muted mb-3">
+      Modern, scalable tools that ensure secure, reliable, and efficient solutions.
+    </p>
+    <div class="row justify-content-center">
+      <div class="col-md-10">
+        <span class="badge bg-light text-dark m-1">Python & Flask</span>
+        <span class="badge bg-light text-dark m-1">AI / LLM APIs</span>
+        <span class="badge bg-light text-dark m-1">Data Analytics</span>
+        <span class="badge bg-light text-dark m-1">Automation Pipelines</span>
+        <span class="badge bg-light text-dark m-1">Cloud Infrastructure</span>
+        <span class="badge bg-light text-dark m-1">Secure API Integrations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= CASE STUDY ================= -->
+<section class="container py-4 reveal">
+  <div class="case-study">
+    <!-- Section Header -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Featured Case Studies</h2>
+      <p class="text-muted">
+        How our AI solutions transform operations and deliver measurable impact.
+      </p>
+    </div>
+
+    <!-- Case Study 1: Image Left -->
+    <div class="row align-items-center g-4 mb-5">
+      <div class="col-md-6">
+        <div class="position-relative rounded overflow-hidden shadow-lg">
+          <img src="{{ url_for('static', filename='images/placeholder.png') }}"
+               class="img-fluid w-100">
+          <span class="position-absolute top-0 start-0 m-3 px-3 py-1 bg-primary text-white rounded">
+            AI & Automation
+          </span>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <h3 class="fw-bold mb-3">AI Workflow Automation System</h3>
+        <ul class="list-unstyled text-muted mb-3">
+          <li class="mb-2"><i class="fas fa-bolt me-2 text-primary"></i>Automated repetitive workflows</li>
+          <li class="mb-2"><i class="fas fa-chart-line me-2 text-primary"></i>Improved accuracy and reporting metrics</li>
+          <li class="mb-2"><i class="fas fa-clock me-2 text-primary"></i>Saved 15+ hours per week</li>
+          <li class="mb-2"><i class="fas fa-users me-2 text-primary"></i>Enhanced collaboration and transparency</li>
+        </ul>
+        <p class="text-muted mb-3">
+          By implementing AI-driven workflow automation, we optimized internal processes,
+          reduced manual errors, and created scalable systems that drive efficiency.
+        </p>
+        <a href="{{ url_for('portfolio_details') }}" class="btn btn-gradient text-white">See Full Case Study</a>
+      </div>
+    </div>
+
+    <!-- Case Study 2: Image Right -->
+    <div class="row align-items-center g-4 mb-5">
+      <div class="col-md-6 order-md-2">
+        <div class="position-relative rounded overflow-hidden shadow-lg">
+          <img src="{{ url_for('static', filename='images/placeholder.png') }}"
+               class="img-fluid w-100">
+          <span class="position-absolute top-0 start-0 m-3 px-3 py-1 bg-success text-white rounded">
+            Predictive Analytics
+          </span>
+        </div>
+      </div>
+      <div class="col-md-6 order-md-1">
+        <h3 class="fw-bold mb-3">Data-Driven Insights for Decision Making</h3>
+        <ul class="list-unstyled text-muted mb-3">
+          <li class="mb-2"><i class="fas fa-chart-pie me-2 text-success"></i>Real-time analytics dashboards</li>
+          <li class="mb-2"><i class="fas fa-lightbulb me-2 text-success"></i>Predictive trend identification</li>
+          <li class="mb-2"><i class="fas fa-users me-2 text-success"></i>Enhanced operational visibility</li>
+          <li class="mb-2"><i class="fas fa-check-circle me-2 text-success"></i>Improved business KPIs by 22%</li>
+        </ul>
+        <p class="text-muted mb-3">
+          Built a predictive analytics platform turning raw data into actionable insights, helping the client optimize decision-making and reduce costs.
+        </p>
+        <a href="{{ url_for('portfolio_details') }}" class="btn btn-gradient text-white">See Full Case Study</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+
+<!-- ================= CTA ================= -->
+<section class="cta-section reveal">
+  <h3 class="fw-bold">Ready to Build Smarter Systems?</h3>
+  <p>
+    From AI automation to analytics — we turn complex ideas into scalable solutions.
+  </p>
+  <a href="{{ url_for('contact') }}" class="btn-gradient">Start Your Project</a>
+</section>
+
+
+
+<!-- ================= STYLES ================= -->
+<style>
+section{margin-bottom:4.5rem}
+
+/* HERO */
+.hero-full{min-height:58vh;border-radius: 1.5rem; display:flex;align-items:center;justify-content:center}
+.hero-full::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:120px;background:linear-gradient(to bottom,transparent,#fff)}
+.animated-bg{background:linear-gradient(-45deg,#4a90e2,#50e3c2,#9013fe,#f5a623);background-size:400% 400%;animation:gradientBG 15s ease infinite}
+@keyframes gradientBG{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* FILTER */
+.filter-btn{border-radius:999px;padding:.55rem 1.6rem;font-weight:500}
+.filter-btn.active,.filter-btn:hover{background:linear-gradient(135deg,#4F46E5,#3B82F6);color:#fff;border-color:transparent}
+
+/* CARDS */
+.service-card{background:#fff;border-radius:1.75rem;padding:2rem;box-shadow:0 12px 30px rgba(0,0,0,.08);transition:.35s;position:relative}
+.service-card:hover{transform:translateY(-12px);box-shadow:0 28px 70px rgba(0,0,0,.14)}
+.portfolio-hover-card img{border-radius:1.25rem}
+.more-info {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.more-info.show {
+  max-height: 500px; /* enough for text to expand */
+}
+
+/* ================= PORTFOLIO CARDS (BLOG CARD STYLE) ================= */
+.portfolio-item .blog-card {
+  background: #fff;
+  border-radius: 1.5rem;
+  box-shadow: 0 12px 30px rgba(0,0,0,.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .35s ease, box-shadow .35s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Portfolio Image */
+.portfolio-item .blog-image {
+  height: 200px;
+  overflow: hidden;
+  border-radius: 1.5rem 1.5rem 0 0;
+}
+
+.portfolio-item .blog-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.portfolio-item .blog-card:hover .blog-image img {
+  transform: scale(1.08);
+}
+
+/* Portfolio Content */
+.portfolio-item .blog-content {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.portfolio-item .blog-tag {
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-weight: 600;
+  color: #4F46E5;
+}
+
+.portfolio-item .blog-content h5 {
+  font-size: 1rem;
+  line-height: 1.4;
+  margin: .5rem 0;
+  font-weight: 700;
+  color: #111827;
+}
+
+.portfolio-item .blog-content p {
+  font-size: .85rem;
+  color: #555;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+/* Learn More Button */
+.portfolio-item .blog-link {
+  margin-top: auto;
+  font-size: .8rem;
+  font-weight: 600;
+  color: #6a11cb !important;  /* always purple */
+  text-decoration: none;
+  transition: color .3s ease, transform .3s ease;
+}
+
+.portfolio-item .blog-link:hover {
+  color: #2575fc;  /* optional: slightly lighter on hover */
+  transform: translateX(4px);
+}
+
+
+/* Remove underline for links */
+.portfolio-item .blog-card a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.portfolio-item .blog-tag
+{
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: 50px;       /* pill shape */
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.5px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 200px;
+}
+/* ================= RESPONSIVE ================= */
+@media (max-width: 992px) {
+  .portfolio-item .blog-image {
+    height: 180px;
+  }
+}
+
+@media (max-width: 576px) {
+  .portfolio-item .blog-image {
+    height: 150px;
+  }
+  .portfolio-item .blog-content h5 {
+    font-size: .95rem;
+  }
+  .portfolio-item .blog-content p {
+    font-size: .75rem;
+  }
+  .portfolio-item .blog-link {
+    font-size: .75rem;
+  }
+}
+
+
+
+/* METRICS */
+.metrics-strip{background:#f9fafb;border-radius:2rem;padding:3rem 2rem}
+
+/* ================= PROCESS LINE ================= */
+.process-wrapper {
+  position: relative;
+}
+
+.process-line {
+  position: absolute;
+  top: 125px;
+  left: 8%;
+  width: 10px;
+  height: 2px;
+  background: linear-gradient(90deg, #6c63ff, #00d2ff);
+  transition: width 1.2s ease;
+  z-index: 0;
+}
+
+.process-step {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.active .process-line {
+  width: 84%;
+}
+
+.reveal.active .process-step {
+  opacity: 1;
+  transform: none;
+}
+
+.process-step:nth-child(1) { transition-delay: 0.2s; }
+.process-step:nth-child(2) { transition-delay: 0.4s; }
+.process-step:nth-child(3) { transition-delay: 0.6s; }
+.process-step:nth-child(4) { transition-delay: 0.8s; }
+
+.process-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6c63ff, #00d2ff);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+
+/* ================= INDUSTRIES WE SERVE ================= */
+.industry-card {
+  background: #fff;
+  border-radius: 1.75rem;
+  padding: 2rem 1.5rem;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 260px;
+}
+
+.industry-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 25px 60px rgba(0,0,0,0.12);
+}
+
+.industry-card i {
+  color: #4F46E5;
+  transition: transform 0.35s ease, color 0.35s ease;
+}
+
+.industry-card:hover i {
+  transform: scale(1.3);
+  color: #3B82F6;
+}
+
+.industry-card h5 {
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+  color: #1f2937;
+}
+
+.industry-card p {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* Reveal Animation */
+.process-step {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: all 0.6s ease;
+}
+
+.process-step.active {
+  opacity: 1;
+  transform: none;
+}
+
+
+
+/* CASE STUDY */
+.case-study{background:linear-gradient(to right,#f8fafc,#fff);border-radius:2rem;padding:3.5rem 2rem}
+
+/* TESTIMONIALS */
+.testimonial-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(135deg,#4F46E5,#3B82F6)}
+.avatar-wrapper{width:56px;height:56px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#4F46E5,#3B82F6)}
+.avatar-wrapper img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.testimonial-rating{color:#FACC15;font-weight:600}
+.verified{font-size:.75rem;color:#10B981;margin-left:6px}
+
+/* ================= CTA Section ================= */
+.cta-section {
+  margin: 2rem auto;
+  max-width: 750px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border-radius: 1.25rem;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-section:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+.cta-section h3 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #111;
+}
+
+.cta-section p {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+.cta-section a {
+  font-size: 1.1rem;
+  padding: 0.7rem 2rem;
+  border-radius: 50px;
+  box-shadow: 0 0 6px rgba(255,255,255,0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+}
+
+.cta-section a:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* Gradient Button inside CTA */
+.btn-gradient {
+  background: linear-gradient(135deg, #4F46E5, #3B82F6);
+  color: #fff;
+  font-weight: 500;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.7rem 2rem;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(32px);transition:.8s}
+.reveal.active{opacity:1;transform:none}
+
+/* FILTER VISIBILITY */
+.portfolio-item.is-hidden {
+  display: none !important;
+}
+
+section {
+  margin-bottom: 2.5rem; /* reduce from 4.5rem */
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+section.py-4 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+section.py-5 {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+</style>
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // ================= Scroll Reveal =================
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('active'), i * 120);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => obs.observe(el));
+
+  // ================= Portfolio Filter =================
+  const buttons = document.querySelectorAll('[data-filter]');
+  const items = document.querySelectorAll('.portfolio-item');
+
+  if (!buttons.length || !items.length) {
+    console.error('Filter buttons or portfolio items not found');
+    return;
+  }
+
+  buttons.forEach(button => {
+    button.addEventListener('click', function () {
+      const filter = this.dataset.filter;
+
+      // Active state
+      buttons.forEach(btn => btn.classList.remove('active'));
+      this.classList.add('active');
+
+      // Filtering
+      items.forEach(item => {
+        const category = item.dataset.category;
+
+        if (filter === 'all' || category === filter) {
+          item.classList.remove('is-hidden');
+        } else {
+          item.classList.add('is-hidden');
+        }
+      });
+    });
+  });
+
+  // ================= Animate Process Steps =================
+  const processSteps = document.querySelectorAll('.process-step');
+  if (processSteps.length) {
+    const processObserver = new IntersectionObserver(entries => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('active'), i * 400); // stagger animation
+          processObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    processSteps.forEach(step => processObserver.observe(step));
+  }
+
+   // ================= Lucide Icons =================
+  if (window.lucide) {
+    lucide.replace();
+  }
+});
+
+ const toggles = document.querySelectorAll('.toggle-more');
+  toggles.forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      const collapse = btn.previousElementSibling;
+      collapse.classList.toggle('show');
+      btn.textContent = collapse.classList.contains('show') ? 'Show Less' : 'Click More';
+    });
+  });
+
+</script>
+
+
+
+
+
+{% endblock %}

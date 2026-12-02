@@ -1,0 +1,609 @@
+{% extends 'base.html' %}
+
+{% block title %}Reviews - AI Solutions{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+<section class="animated-bg hero-full text-white reveal position-relative overflow-hidden">
+  <div class="container d-flex flex-column justify-content-center align-items-center text-center" style="max-width:720px">
+    <h1 class="fw-bold display-4">Customer Reviews</h1>
+    <p class="fs-5 mt-3 opacity-75">
+      View approved reviews or try the submission workflow with fictional details.
+    </p>
+  </div>
+</section>
+
+<!-- ================= CLIENT REVIEWS GRID ================= -->
+<section class="container py-4 reveal">
+  <div class="text-center mb-5">
+    <h2 class="fw-bold">What Our Clients Say</h2>
+    <p class="text-muted">
+      Reviews approved by the demonstration administrator.
+    </p>
+  </div>
+
+  <div class="row g-3 justify-content-center">
+    {% for review in approved_reviews %}
+    <div class="col-12 col-sm-6 col-md-4">
+      <div class="review-card d-flex p-3 h-100">
+        <!-- Avatar with First Letter -->
+        <div class="avatar-wrapper me-3">
+          <div class="avatar-circle">
+            {{ review.name[0] | upper }}
+          </div>
+        </div>
+
+        <div class="review-content flex-grow-1">
+          <h5 class="fw-bold mb-0">{{ review.name }}</h5>
+          <p class="text-muted small mb-1">{{ review.company }}</p>
+          <p class="text-muted small mb-2">"{{ review.content }}"</p>
+          <div class="testimonial-rating mb-1">
+            {% for i in range(review.rating) %}★{% endfor %}
+          </div>
+          <span class="verified">Approved submission</span>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+
+<!-- ================= CTA ================= -->
+<section class="cta-section reveal">
+  <h3 class="fw-bold">Want to Experience the Difference?</h3>
+  <p>
+    Join the growing list of businesses optimizing operations with our AI solutions.
+  </p>
+  <a href="{{ url_for('contact') }}" class="btn-gradient">Get in Touch</a>
+</section>
+
+
+
+<!-- Floating Review Button -->
+<a href="#" id="reviewBtn" class="floating-review-btn">
+  <i class="bi bi-chat-square-heart"></i> Review
+</a>
+
+<!-- ================= REVIEW MODAL ================= -->
+<div class="review-modal" id="reviewModal">
+  <div class="review-modal-content">
+    <button class="close">&times;</button>
+
+    <h4 class="modal-title">Share Your Experience</h4>
+    <p class="modal-subtitle">
+      Your feedback helps others trust our solutions.
+    </p>
+
+    <form method="POST" action="{{ url_for('reviews') }}">
+      {{ form.hidden_tag() }}
+
+      <div class="form-group">
+        {{ form.name.label(class="form-label") }}
+        {{ form.name(class="form-control", placeholder="Your Name") }}
+      </div>
+
+      <div class="form-group">
+        {{ form.company.label(class="form-label") }}
+        {{ form.company(class="form-control", placeholder="Company / Role") }}
+      </div>
+
+      <!-- ⭐ RATING USING RADIOFIELD -->
+   <div class="form-group">
+  <label class="form-label">Rating</label>
+  <div class="star-rating">
+    {% for subfield in form.rating %}
+      <input type="radio" id="{{ subfield.id }}" name="{{ subfield.name }}" value="{{ subfield.data }}">
+      <label for="{{ subfield.id }}">★</label>
+    {% endfor %}
+  </div>
+</div>
+
+
+      <div class="form-group">
+        {{ form.content.label(class="form-label") }}
+        {{ form.content(class="form-control", rows="4", placeholder="Write your review...") }}
+      </div>
+
+      <button type="submit" class="btn-submit">
+        Submit Review
+      </button>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+
+<!-- ================= STYLES ================= -->
+<style>
+/* Hero */
+.hero-full{min-height:58vh;border-radius:1.5rem;display:flex;align-items:center;justify-content:center;position:relative}
+.hero-full::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:120px;background:linear-gradient(to bottom,transparent,#fff)}
+.animated-bg{background:linear-gradient(-45deg,#4a90e2,#50e3c2,#9013fe,#f5a623);background-size:400% 400%;animation:gradientBG 15s ease infinite}
+@keyframes gradientBG{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* ================= Innovator Spotlight Cards ================= */
+.innovator-card {
+  background: #fff;
+  border-radius: 2rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  transition: transform 0.5s ease, box-shadow 0.5s ease, background 0.3s ease;
+  max-width: 350px;
+}
+
+.innovator-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 28px 80px rgba(0,0,0,0.25);
+  background: linear-gradient(135deg, #f8fafc, #ffffff);
+}
+
+.innovator-circle {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid #4F46E5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 1rem;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.innovator-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.innovator-circle:hover {
+  transform: scale(1.08);
+  box-shadow: 0 28px 60px rgba(0,0,0,0.25);
+}
+
+.innovator-card h4 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.innovator-card p.text-primary {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.innovator-card p.text-muted {
+  font-size: 0.9rem;
+  color: #4F46E5;
+  line-height: 1.5;
+}
+
+/* Scroll Reveal Animation */
+.reveal-card {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: all 0.6s ease;
+}
+
+.reveal-card.active {
+  opacity: 1;
+  transform: none;
+}
+
+
+
+
+
+/* ================= REVIEW CARDS ================= */
+.review-card {
+  background: #fff;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  align-items: flex-start;
+}
+
+.review-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0,0,0,.15);
+}
+
+/* Avatar */
+.avatar-wrapper {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 0 20px 60px rgba(0,0,0,0.15); /* golden border */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+
+.avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Review Content */
+.review-content h5 {
+  font-size: 1rem;
+  color: #111;
+}
+
+.review-content p {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+/* Stars */
+.testimonial-rating {
+  color: #FFD700; /* golden stars */
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Verified tag */
+.verified {
+  font-size: 0.7rem;
+  color: #10B981;
+  display: block;
+  text-align: center;
+}
+
+.testimonial-rating {
+  color: #FACC15; /* gold */
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-size: 2rem; /* bigger stars */
+  line-height: 1; /* keeps stars close */
+}
+
+
+.verified {
+  font-size: 0.65rem;
+}
+
+.avatar-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #4F46E5; /* Gradient or solid color */
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+
+
+/* CTA */
+.cta-section{margin:2rem auto;max-width:750px;padding:2rem 1.5rem;text-align:center;border-radius:1.25rem;background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform 0.3s ease,box-shadow 0.3s ease}
+.cta-section:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.25)}
+.cta-section h3{font-size:1.9rem;font-weight:600;margin-bottom:1rem;color:#111}
+.cta-section p{font-size:1.1rem;color:#555;margin-bottom:1.5rem}
+.cta-section a{font-size:1.1rem;padding:.7rem 2rem;border-radius:50px;box-shadow:0 0 6px rgba(255,255,255,0.35);text-decoration:none;transition:transform .3s ease,box-shadow .3s ease}
+.cta-section a:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 8px 25px rgba(0,0,0,0.25)}
+.btn-gradient{background:linear-gradient(135deg,#4F46E5,#3B82F6);color:#fff;font-weight:500;border:none;border-radius:.5rem;padding:.7rem 2rem;font-size:1.1rem;transition:all .3s ease;display:inline-block}
+.btn-gradient:hover{background:linear-gradient(135deg,#3B82F6,#2563EB);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+
+
+/* ================= FLOATING REVIEW BUTTON ================= */
+.floating-review-btn {
+  position: fixed;
+  bottom: 7rem;
+  right: 2rem;
+  background: linear-gradient(135deg,#4F46E5,#3B82F6);
+  color: #fff;
+  padding: 0.8rem 1.2rem;
+  border-radius: 50px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  font-size: 1rem;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  text-decoration: none;
+
+  /* hidden by default */
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.3s ease;
+}
+
+.floating-review-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.floating-review-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+}
+
+/* ================= REVIEW MODAL OVERLAY ================= */
+.review-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(6px);
+  z-index: 2000;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ================= MODAL BOX ================= */
+.review-modal-content {
+  background: #fff;
+  padding: 2.5rem;
+  border-radius: 1.75rem;
+  max-width: 520px;
+  width: 92%;
+  position: relative;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+  animation: slideUp 0.35s ease;
+}
+
+/* Close button */
+.review-modal .close {
+  position: absolute;
+  top: 1.3rem;
+  right: 1.2rem;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  cursor: pointer;
+  color: #6b7280;
+}
+.review-modal .close:hover {
+  color: #111827;
+}
+
+/* Titles */
+.modal-title {
+  font-weight: 700;
+  text-align: center;
+}
+.modal-subtitle {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin-bottom: 1.75rem;
+}
+
+/* Form */
+ pertains
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.review-modal input,
+.review-modal textarea {
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d1d5db;
+  width: 100%;
+}
+
+.review-modal input:focus,
+.review-modal textarea:focus {
+  border-color: #4F46E5;
+  box-shadow: 0 0 0 2px rgba(79,70,229,0.15);
+  outline: none;
+}
+
+/* ================= STAR RATING ================= */
+.star-rating {
+  display: flex;
+  flex-direction: row;          /* left → right */
+  justify-content: flex-start;  /* align left */
+  gap: 0.25rem;
+  font-size: 2.2rem;
+  user-select: none;
+}
+
+/* Hide radio buttons */
+.star-rating input[type="radio"] {
+  display: none;
+}
+
+/* Star label */
+.star-rating label {
+  cursor: pointer;
+  color: #d1d5db;               /* default gray */
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+/* Hover → ONLY the hovered star */
+.star-rating label:hover {
+  color: #fde68a;               /* soft gold */
+  transform: scale(1.2);
+}
+
+/* Click → ONLY the clicked star */
+.star-rating input[type="radio"]:checked + label {
+  color: #fbbf24;               /* gold */
+}
+
+/* Hover after click (optional polish) */
+.star-rating input[type="radio"]:checked + label:hover {
+  color: #fcd34d;
+  transform: scale(1.25);
+}
+.star-rating label.active {
+  color: #fbbf24; /* gold */
+}
+
+
+
+
+/* Submit */
+.btn-submit {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg,#4F46E5,#3B82F6);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-submit:hover {
+  box-shadow: 0 10px 30px rgba(79,70,229,0.35);
+}
+
+/* Animation */
+@keyframes slideUp {
+  from { transform: translateY(20px) scale(0.96); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+
+
+/* Reveal Animation */
+.reveal{opacity:0;transform:translateY(32px);transition:.8s}
+.reveal.active{opacity:1;transform:none}
+
+section{margin-bottom:2.5rem;padding-top:3rem;padding-bottom:3rem}
+
+/* ================= RESPONSIVE MEDIA QUERIES ================= */
+@media (max-width: 1200px) {
+  .innovator-circle { width: 140px; height: 140px; }
+  .review-card { flex-direction: column; align-items: center; text-align: center; }
+  .avatar-wrapper { margin-bottom: 0.5rem; margin-right: 0; }
+}
+
+@media (max-width: 768px) {
+  .hero-full h1 { font-size: 1.75rem; }
+  .hero-full p { font-size: 0.95rem; }
+  .innovator-card { padding: 1rem; }
+  .review-card { padding: 0.75rem; }
+  .review-content h5 { font-size: 0.9rem; }
+  .testimonial-rating { font-size: 1.1rem; }
+}
+
+@media (max-width: 480px) {
+  .hero-full h1 { font-size: 1.5rem; }
+  .hero-full p { font-size: 0.85rem; }
+  .innovator-card { max-width: 90%; padding: 0.8rem; }
+  .innovator-circle { width: 120px; height: 120px; }
+  .review-card { flex-direction: column; align-items: center; text-align: center; }
+  .avatar-wrapper { width: 45px; height: 45px; margin-bottom: 0.5rem; }
+  .review-content p { font-size: 0.7rem; }
+  .testimonial-rating { font-size: 1rem; }
+}
+
+</style>
+
+<!-- ================= SCRIPTS ================= -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ================= Scroll Reveal =================
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if(entry.isIntersecting){
+        setTimeout(() => entry.target.classList.add('active'), i * 150);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // ================= Floating Review Button =================
+  const reviewBtn = document.getElementById('reviewBtn');
+  const reviewModal = document.getElementById('reviewModal');
+  const closeModal = document.querySelector('.review-modal .close');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      reviewBtn.classList.add('show');
+    } else {
+      reviewBtn.classList.remove('show');
+    }
+  });
+
+  // ================= Modal Open/Close =================
+  reviewBtn.onclick = e => {
+    e.preventDefault();
+    reviewModal.style.display = 'flex';
+  };
+
+  closeModal.onclick = () => {
+    reviewModal.style.display = 'none';
+  };
+
+  window.onclick = e => {
+    if (e.target === reviewModal) reviewModal.style.display = 'none';
+  };
+
+  // ================= STAR RATING =================
+document.querySelectorAll('.star-rating').forEach(rating => {
+  const stars = rating.querySelectorAll('label');
+  let selectedValue = 0;
+
+  stars.forEach((star, index) => {
+
+    // CLICK → lock rating
+    star.addEventListener('click', () => {
+      selectedValue = index + 1;
+      updateStars(selectedValue);
+    });
+
+    // HOVER → preview rating
+    star.addEventListener('mouseenter', () => {
+      updateStars(index + 1);
+    });
+  });
+
+  // MOUSE LEAVE → restore selected rating
+  rating.addEventListener('mouseleave', () => {
+    updateStars(selectedValue);
+  });
+
+  function updateStars(count) {
+    stars.forEach((s, i) => {
+      s.classList.toggle('active', i < count);
+    });
+  }
+});
+  // ================= PREVENT SUBMIT WITHOUT RATING =================
+  const reviewForm = document.querySelector('#reviewModal form');
+  reviewForm.addEventListener('submit', e => {
+    const ratingInput = document.getElementById('ratingInput');
+    if (!ratingInput.value || ratingInput.value === "0") {
+      e.preventDefault();
+      alert('Please select a rating before submitting!');
+    }
+  });
+
+});
+</script>
+
+
+
+{% endblock %}

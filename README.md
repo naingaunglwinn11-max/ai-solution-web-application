@@ -1,23 +1,54 @@
 # AI-Solution Corporate Web Application
 
-AI-Solution is a University of Sunderland Product Development project for a fictional technology consultancy. The project documents a public site for presenting services and project work, alongside an administrative workflow for handling enquiries and moderating reviews.
+AI-Solution is a University of Sunderland Product Development project for a fictional technology consultancy. The Flask application presents service and portfolio pages, accepts enquiries and reviews, and provides a dashboard for managing enquiries and moderating reviews.
 
-## Architecture
+## Recovered implementation
 
-The academic portfolio describes a Flask application with a server-rendered HTML, CSS, JavaScript and Bootstrap interface, a SQLAlchemy data layer and MySQL persistence. The public side covers services, portfolio entries, blog content, gallery content and contact forms. The admin side covers authenticated access, enquiry management and review moderation. The design also describes search, pagination and responsive layouts.
+The surviving application was recovered from the original project's VS Code file history. The recovered portfolio copy uses the recovered Flask routes, SQLAlchemy models, WTForms, Jinja templates and CSS. Archived graphics were unavailable, so local placeholders replace the image references. Original administrator defaults and review debug output were removed. Administrator credentials now use an interactive setup command.
 
 ```text
-Public pages and admin interface
+Public pages and admin dashboard
                |
-          Flask routes
+        Flask and WTForms
                |
            SQLAlchemy
                |
-              MySQL
+             SQLite
 ```
 
-## Verification and status
+## Run locally
 
-The academic testing and evaluation materials describe manual browser, form and database checks. The original runnable source and its database setup scripts were unavailable during the portfolio review, so the application, its accessibility, and its access controls were not independently rerun. This repository is a report-based case study.
+From the repository root:
 
-A future source review should confirm fresh database initialization, validation and authorization on every administrative action, and the behavior of search and pagination across empty and populated datasets.
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+flask --app app init-db
+flask --app app create-admin demo-admin
+python app.py
+```
+
+Use the local loopback address printed by Flask and fictional form data. The default SQLite file is created under the ignored instance directory. The recovered source uses SQLite. A MySQL deployment and browser-based responsive checks are outside this validation.
+
+Run `python -m unittest -v` to run the included smoke tests against an in-memory database.
+
+## Verified functionality
+
+Six Flask test-client tests passed on Python 3.10.13, Flask 3.1.2 and disposable in-memory SQLite. They cover:
+
+- Rendering 12 routes, including the homepage, project pages, review form, contact form and administrator login.
+- Saving a fictional enquiry and running the administrator search and deletion workflow.
+- Keeping a submitted review hidden until approval and removing an approved review.
+- Creating a local administrator, signing in and out, and redirecting unsigned users to login.
+- Rejecting a form submission without a CSRF token.
+
+This is a local coursework prototype. The app was verified with SQLite and synthetic inputs. The original images are replaced with a local placeholder.
+
+## Screenshots
+
+The recovered edition running on a local server with an in-memory database.
+
+![AI-Solution homepage](docs/screenshots/home.png)
+
+![AI-Solution contact form](docs/screenshots/contact.png)

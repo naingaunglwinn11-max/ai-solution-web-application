@@ -1,0 +1,673 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - AI Solutions{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero-gradient d-flex align-items-center justify-content-center text-center mb-5">
+  <div class="container hero-slider-wrapper position-relative overflow-hidden">
+
+
+
+ <div class="hero-slider d-flex">
+  <!-- Slide 1 -->
+  <div class="hero-slide d-flex flex-column justify-content-center align-items-center text-center flex-shrink-0">
+    <div class="hero-card p-4 p-md-5 rounded-4 shadow-lg">
+      <h1 class="fw-bold display-5 text-white mb-3 hero-title glow-text">
+        AI Solutions Designed for Real Business Results
+      </h1>
+      <p class="fs-5 text-white-50 mb-4 hero-text glow-text" style="max-width: 700px;">
+        We build secure, scalable AI systems that simplify operations, support employees, and drive measurable business growth.
+      </p>
+      <div class="d-inline-flex gap-2 hero-buttons mb-4">
+        <a href="{{ url_for('services') }}" class="btn btn-light btn-lg shadow-sm glow-button">
+          <i class="bi bi-lightning-charge-fill me-1"></i> Explore Services
+        </a>
+        <a href="{{ url_for('contact') }}" class="btn btn-outline-light btn-lg glow-button">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="hero-slide d-flex flex-column justify-content-center align-items-center text-center flex-shrink-0">
+    <div class="hero-card p-4 p-md-5 rounded-4 shadow-lg">
+      <h1 class="fw-bold display-5 text-white mb-3 hero-title glow-text">
+        Intelligent Virtual Assistants for Teams
+      </h1>
+      <p class="fs-5 text-white-50 mb-4 hero-text glow-text" style="max-width: 700px;">
+        Enable instant employee support, reduce manual workload, and improve efficiency with AI-powered assistance.
+      </p>
+      <div class="d-inline-flex gap-2 hero-buttons mb-4">
+        <a href="{{ url_for('services') }}" class="btn btn-light btn-lg shadow-sm glow-button">
+          <i class="bi bi-lightning-charge-fill me-1"></i> Explore Services
+        </a>
+        <a href="{{ url_for('contact') }}" class="btn btn-outline-light btn-lg glow-button">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="hero-slide d-flex flex-column justify-content-center align-items-center text-center flex-shrink-0">
+    <div class="hero-card p-4 p-md-5 rounded-4 shadow-lg">
+      <h1 class="fw-bold display-5 text-white mb-3 hero-title glow-text">
+        Rapid AI Prototyping Without the Risk
+      </h1>
+      <p class="fs-5 text-white-50 mb-4 hero-text glow-text" style="max-width: 700px;">
+        Validate ideas faster with affordable AI prototypes designed to scale when you are ready.
+      </p>
+      <div class="d-inline-flex gap-2 hero-buttons mb-4">
+        <a href="{{ url_for('services') }}" class="btn btn-light btn-lg shadow-sm glow-button">
+          <i class="bi bi-lightning-charge-fill me-1"></i> Explore Services
+        </a>
+        <a href="{{ url_for('contact') }}" class="btn btn-outline-light btn-lg glow-button">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="hero-slide d-flex flex-column justify-content-center align-items-center text-center flex-shrink-0">
+    <div class="hero-card p-4 p-md-5 rounded-4 shadow-lg">
+      <h1 class="fw-bold display-5 text-white mb-3 hero-title glow-text">
+        Building the Future of Digital Workplaces
+      </h1>
+      <p class="fs-5 text-white-50 mb-4 hero-text glow-text" style="max-width: 700px;">
+        We help organizations create smarter, more productive digital environments through intelligent automation.
+      </p>
+      <div class="d-inline-flex gap-2 hero-buttons mb-4">
+        <a href="{{ url_for('services') }}" class="btn btn-light btn-lg shadow-sm glow-button">
+          <i class="bi bi-lightning-charge-fill me-1"></i> Explore Services
+        </a>
+        <a href="{{ url_for('contact') }}" class="btn btn-outline-light btn-lg glow-button">
+          Contact Us
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="row text-center mb-5">
+  <div class="col-md-3 col-6 mb-3 reveal delay-1">
+    <div class="glass-card">
+      <h3 class="fw-bold">Services</h3>
+      <p class="text-muted mb-0">Browse the service catalog</p>
+    </div>
+  </div>
+  <div class="col-md-3 col-6 mb-3 reveal delay-2">
+    <div class="glass-card">
+      <h3 class="fw-bold">Portfolio</h3>
+      <p class="text-muted mb-0">Explore fictional project examples</p>
+    </div>
+  </div>
+  <div class="col-md-3 col-6 mb-3 reveal delay-3">
+    <div class="glass-card">
+      <h3 class="fw-bold">Enquiries</h3>
+      <p class="text-muted mb-0">Try the contact workflow with demo details</p>
+    </div>
+  </div>
+  <div class="col-md-3 col-6 mb-3 reveal delay-4">
+    <div class="glass-card">
+      <h3 class="fw-bold">Reviews</h3>
+      <p class="text-muted mb-0">Submit feedback for administrator approval</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- FEATURES -->
+<section class="mb-5">
+  <div class="text-center mb-4 reveal">
+    <h3 class="fw-semibold">What We Build</h3>
+    <p class="text-muted">Minimal. Secure. Intelligent.</p>
+  </div>
+
+  <div class="row gy-4">
+    <div class="col-md-3 reveal delay-1">
+      <div class="feature-card glass-card h-100 text-center">
+        <i class="bi bi-cpu fs-2 text-primary mb-3"></i>
+        <h5 class="fw-semibold">AI Automation</h5>
+        <p class="text-muted mb-0">
+          Intelligent workflows that reduce repetitive work for employees.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-3 reveal delay-2">
+      <div class="feature-card glass-card h-100 text-center">
+        <i class="bi bi-chat-dots fs-2 text-primary mb-3"></i>
+        <h5 class="fw-semibold">AI Virtual Assistant</h5>
+        <p class="text-muted mb-0">
+          Provides instant responses and guidance for user inquiries.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-3 reveal delay-3">
+      <div class="feature-card glass-card h-100 text-center">
+        <i class="bi bi-lightbulb fs-2 text-primary mb-3"></i>
+        <h5 class="fw-semibold">Affordable Prototyping</h5>
+        <p class="text-muted mb-0">
+          Rapid AI-based prototypes to test innovative ideas without heavy costs.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-3 reveal delay-4">
+      <div class="feature-card glass-card h-100 text-center">
+        <i class="bi bi-globe fs-2 text-primary mb-3"></i>
+        <h5 class="fw-semibold">Global Reach</h5>
+        <p class="text-muted mb-0">
+          Scalable systems designed for worldwide deployment and success.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team-section mb-5 reveal text-center">
+  <div class="text-center mb-4">
+    <h3 class="fw-semibold text-white">Meet Our Team</h3>
+    <p class="text-white-50">Fictional roles for the coursework scenario.</p>
+  </div>
+
+  <!-- slider wrapper -->
+  <div class="founders-container">
+    <!-- Founder 1 -->
+    <div class="team-card text-center p-3">
+      <img src="{{ url_for('static', filename='images/placeholder.png') }}" loading="lazy" alt="Founder 1" class="rounded-circle mb-3">
+      <h5 class="fw-semibold text-white">Example Founder</h5>
+      <p class="text-white-50 mb-0">Founder & CEO</p>
+      <small class="text-white-50">Fictional role for the demonstration</small>
+      <div class="social-icons mt-2">
+        <a href="#" class="text-white me-2"><i class="bi bi-linkedin"></i></a>
+        <a href="#" class="text-white"><i class="bi bi-twitter"></i></a>
+      </div>
+    </div>
+
+    <!-- Founder 2 -->
+    <div class="team-card text-center p-3">
+      <img src="{{ url_for('static', filename='images/placeholder.png') }}" loading="lazy" alt="Founder 2" class="rounded-circle mb-3">
+      <h5 class="fw-semibold text-white">Jane Doe</h5>
+      <p class="text-white-50 mb-0">CTO</p>
+      <small class="text-white-50">Expert in AI automation & cloud architecture</small>
+      <div class="social-icons mt-2">
+        <a href="#" class="text-white me-2"><i class="bi bi-linkedin"></i></a>
+        <a href="#" class="text-white"><i class="bi bi-twitter"></i></a>
+      </div>
+    </div>
+
+    <!-- Founder 3 -->
+    <div class="team-card text-center p-3">
+      <img src="{{ url_for('static', filename='images/placeholder.png') }}" loading="lazy" alt="Founder 3" class="rounded-circle mb-3">
+      <h5 class="fw-semibold text-white">John Smith</h5>
+      <p class="text-white-50 mb-0">Lead Developer</p>
+      <small class="text-white-50">Specializes in AI prototyping & scalable solutions</small>
+      <div class="social-icons mt-2">
+        <a href="#" class="text-white me-2"><i class="bi bi-linkedin"></i></a>
+        <a href="#" class="text-white"><i class="bi bi-twitter"></i></a>
+      </div>
+    </div>
+
+    <!-- Founder 4 -->
+    <div class="team-card text-center p-3">
+      <img src="{{ url_for('static', filename='images/placeholder.png') }}" loading="lazy" alt="Founder 4" class="rounded-circle mb-3">
+      <h5 class="fw-semibold text-white">Alice Lee</h5>
+      <p class="text-white-50 mb-0">Design Lead</p>
+      <small class="text-white-50">Passionate about UX/UI and AI-powered design</small>
+      <div class="social-icons mt-2">
+        <a href="#" class="text-white me-2"><i class="bi bi-linkedin"></i></a>
+        <a href="#" class="text-white"><i class="bi bi-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta-section reveal text-center">
+  <h3 class="fw-semibold mb-3">Build Smarter. Move Faster.</h3>
+  <p class="text-muted mb-4">
+    Let’s create AI-powered systems that scale with your business needs and enhance employee experience.
+  </p>
+  <a href="{{ url_for('contact') }}" class="btn btn-gradient text-white">
+    Start a Conversation
+  </a>
+</section>
+
+
+
+
+<!-- ================= PAGE CSS ================= -->
+<style>
+/* HERO */
+.hero-gradient {
+  position: relative;
+  min-height: 60vh; /* slightly taller for elegance */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 3rem 1.5rem; /* more breathing space */
+  background: linear-gradient(135deg,#4f46e5,#3b82f6,#0ea5e9,#6366f1);
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+  border-radius: 1rem; /* subtle rounding for better shape */
+}
+
+/* MAIN GRADIENT MOTION */
+@keyframes gradientShift {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+/* BIG MOVING GLOW BLOB (MORE VISIBLE) */
+.hero-gradient::before {
+  content:"";
+  position:absolute;
+  inset:-30%;
+  background:radial-gradient(circle,rgba(255,255,255,0.18),transparent 65%);
+  animation: blobSpin 18s linear infinite;
+  z-index:1;
+}
+
+/* SECOND FLOATING LIGHT LAYER */
+.hero-gradient::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.16), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,0.12), transparent 45%);
+  animation: glowFloat 12s ease-in-out infinite alternate;
+  z-index:1;
+}
+
+/* KEEP CONTENT ABOVE BACKGROUND */
+.hero-gradient * { position:relative; z-index:2; }
+
+/* ANIMATIONS */
+@keyframes blobSpin { 0%{transform:rotate(0deg);} 100%{transform:rotate(360deg);} }
+@keyframes glowFloat { 0%{transform:translateY(0) translateX(0);opacity:0.6;} 100%{transform:translateY(-40px) translateX(30px);opacity:1;} }
+
+/* SLIDER */
+.hero-slider-wrapper { position: relative; z-index: 2; }
+.hero-slider { display:flex; transition:transform 1s ease-in-out; will-change:transform; }
+.hero-slide { min-width:100%; display:flex; justify-content:center; }
+
+/* HERO CARD */
+.hero-card {
+  background: rgba(255,255,255,0.18);
+  width: 800px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 2rem; /* slightly more rounded */
+  padding:2rem 2.5rem;
+  box-shadow:0 15px 50px rgba(0,0,0,0.3);
+  max-width:800px; /* narrower for balance */
+  transition:transform 0.3s ease,box-shadow 0.3s ease;
+}
+.hero-card:hover { transform:translateY(-6px); box-shadow:0 25px 60px rgba(0,0,0,0.35); }
+
+/* Softer text glow (less neon) */
+.glow-text { text-shadow:0 0 4px rgba(255,255,255,0.35),0 0 8px rgba(255,255,255,0.2); }
+
+/* Softer button glow */
+.glow-button { box-shadow:0 0 6px rgba(255,255,255,0.35); transition:box-shadow 0.3s ease; }
+.glow-button:hover { box-shadow:0 0 12px rgba(255,255,255,0.55); }
+
+/* Glass cards */
+.glass-card {
+  padding:2rem; border-radius:1.25rem; background:rgba(255,255,255,0.75);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,0.4); transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card:hover { transform:translateY(-8px); box-shadow:0 20px 40px rgba(0,0,0,0.12); }
+
+/* Scroll reveal */
+.reveal { opacity:0; transform:translateY(32px); transition:all 0.8s ease; }
+.reveal.active { opacity:1; transform:translateY(0); }
+.delay-0{transition-delay:0s;}.delay-1{transition-delay:0.15s;}.delay-2{transition-delay:0.3s;}.delay-3{transition-delay:0.45s;}.delay-4{transition-delay:0.6s;}
+
+/* TEAM / FOUNDERS CARDS */
+.team-section {
+  position: relative;
+  height: 570px;
+  padding: 4rem 1.5rem;
+  background: linear-gradient(135deg, rgba(79,70,229,0.8), rgba(59,130,246,0.8), rgba(14,165,233,0.8));
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.team-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+  z-index: 1;
+}
+
+.team-section * {
+  position: relative;
+  z-index: 2;
+}
+
+/* TEAM CARDS */
+.team-card {
+  background: transparent; /* no background */
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: none; /* remove any card border */
+
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1); /* subtle hover shadow */
+}
+
+.founders-container {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.team-card img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: none; /* remove image border */
+  transition: transform 0.25s ease;
+}
+
+.team-card img:hover {
+  transform: scale(1.03);
+}
+
+.team-card h5 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.team-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+/* TEAM / FOUNDERS CARDS */
+.founders-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.team-card {
+  flex: 0 0 22%; /* 4 per row on desktop */
+  min-width: 180px;
+  max-width: 250px;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  margin-bottom: 2rem;
+}
+
+.team-card img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+}
+
+/* Medium screens: 2x2 layout */
+@media (max-width: 1199px) {
+     .team-section {
+        height: auto;
+    }
+  .team-card {
+    flex: 0 0 45%; /* 2 per row */
+  }
+
+  .team-card img {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+/* ≤768px */
+@media (max-width: 768px) {
+  .team-card img {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+
+/* Small screens (tablet / small devices) */
+@media (max-width: 991px) {
+
+     .team-section {
+        height: auto;
+    }
+  .team-card {
+    flex: 0 0 45%; /* still 2 per row */
+  }
+
+  .team-card img {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+/* Extra small screens (phones) */
+@media (max-width: 576px) {
+
+    .team-section {
+        height: auto;
+    }
+  .team-card {
+    flex: 0 0 45%; /* 2 per row still */
+  }
+
+  .team-card img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .team-card h5 {
+    font-size: 0.95rem;
+  }
+
+  .team-card p {
+    font-size: 0.8rem;
+  }
+}
+
+
+
+
+/* CTA Section */
+
+.cta-section {
+  margin: 2rem auto;
+  max-width: 750px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border-radius: 1.25rem;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-section:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+.cta-section h3 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #111;
+}
+
+.cta-section p {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+.cta-section a {
+  font-size: 1.1rem;
+  padding: 0.7rem 2rem;
+  border-radius: 50px;
+  box-shadow: 0 0 6px rgba(255,255,255,0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-section a:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #4F46E5, #3B82F6);
+  color: #fff;
+  font-weight: 500;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.7rem 2rem;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(135deg, #3B82F6, #2563EB);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .cta-section {
+    padding: 1.5rem 1rem;
+  }
+
+  .cta-section h3 {
+    font-size: 1.6rem;
+  }
+
+  .cta-section p {
+    font-size: 1rem;
+  }
+
+  .cta-section a {
+    width: 100%;
+    display: block;
+    text-align: center;
+  }
+}
+
+
+/* MOBILE / TABLET UP TO 991px */
+@media (max-width: 991px) {
+  .hero-gradient {
+    min-height: auto; /* let it grow naturally */
+    padding: 3rem 1rem; /* more vertical spacing */
+    display: block; /* stop flex centering to prevent clipping */
+  }
+
+  .hero-slider-wrapper {
+    overflow: visible; /* slides fully visible */
+  }
+
+    .hero-slider {
+    display: flex;
+    gap: -1rem; /* horizontal spacing between slides */
+    flex-wrap: nowrap;
+  }
+
+  .hero-slide {
+    display: block;
+    width: 99%;
+    padding: 2rem 0; /* vertical spacing between slides */
+  }
+
+  .hero-card {
+    max-width: 95%;    /* fit the screen width */
+    margin: 0 auto;    /* center horizontally */
+    padding: 1.5rem 1rem;
+    box-sizing: border-box;
+  }
+
+  .hero-title {
+    font-size: 1.7rem;
+  }
+
+  .hero-text {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .hero-buttons a {
+    width: 110%;
+    text-align: center;
+    font-size: 0.9rem;
+    padding: 0.5rem 0;
+  }
+}
+
+
+
+
+
+
+
+</style>
+
+<!-- ================= JS ================= -->
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const slides=document.querySelectorAll('.hero-slide');
+  const slider=document.querySelector('.hero-slider');
+  let current=0;
+  function nextSlide(){ current=(current+1)%slides.length; slider.style.transform=`translateX(-${current*100}%)`; }
+  setInterval(nextSlide,6000);
+
+  // Scroll reveal
+  const reveals=document.querySelectorAll('.reveal');
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('active');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:0.15});
+  reveals.forEach(el=>observer.observe(el));
+});
+</script>
+
+{% endblock %}
