@@ -53,8 +53,18 @@ The recovered edition running on a local server with an in-memory database.
 
 ![AI-Solution contact form](docs/screenshots/contact.png)
 
+The administrator views below were captured in a disposable SQLite session with one fictional enquiry and one fictional pending review.
+
+![Administrator enquiry dashboard with a fictional enquiry](docs/screenshots/admin-dashboard.png)
+
+![Administrator review moderation with a fictional pending review](docs/screenshots/admin-review-moderation.png)
+
 ## Technical walkthrough
 
 ![Architecture and verification diagram](docs/architecture.png)
 
 [Read the implementation and verification notes](docs/technical-notes.md).
+
+## Academic portfolio excerpts
+
+The [selected original portfolio pages](docs/academic-report-excerpts.pdf) cover requirements, methodology, system design and historical evaluation. The verification above describes the recovered local Flask edition.
