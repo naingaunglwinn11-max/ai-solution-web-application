@@ -52,3 +52,9 @@ The recovered edition running on a local server with an in-memory database.
 ![AI-Solution homepage](docs/screenshots/home.png)
 
 ![AI-Solution contact form](docs/screenshots/contact.png)
+
+## Technical walkthrough
+
+![Architecture and verification diagram](docs/architecture.png)
+
+[Read the implementation and verification notes](docs/technical-notes.md).
