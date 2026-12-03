@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% from 'components.html' import card, cover, icon, process with context %}
+{% block title %}{{ item.title }} | AI-Solution{% endblock %}
+{% block content %}
+<div class="page-hero detail-{{ bucket }}"><div class="wrap split detail-hero">
+  <div><nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('gallery' if bucket == 'events' else bucket) }}">{{ section_names[bucket] }}</a> <span aria-hidden="true">/</span> {{ item.category }}</nav>
+  <h1>{{ item.title }}</h1><p class="lead">{{ item.summary }}</p>
+  {% if bucket == 'blog' %}<p>AI Solutions editorial · {{ item.minutes }} min read</p>{% endif %}
+  {% if bucket != 'services' %}<p class="detail-provenance">{{ item.provenance }}{% if bucket == 'portfolio' %} · Illustrative scenario{% endif %}</p>{% endif %}
+  </div>
+  <figure>{{ cover(item, 'hero') }}{% if item.photo and item.photo.name == 's01' %}<figcaption>Illustrative stock photograph</figcaption>{% endif %}</figure>
+</div></div>
+{% if bucket == 'services' and item.slug == 'virtual-assistants' %}
+<div class="wrap section service-prompt"><h2>Explore the assistant in action.</h2><p>Open one of four workplace scenarios and see its predefined reply.</p><a class="button primary" href="{{ url_for('home', _anchor='assistant-demo') }}">Try the assistant {{ icon('arrow') }}</a></div>
+{% endif %}
+<article class="wrap section {% if bucket == 'services' %}service-editorial{% else %}prose{% endif %}">
+  {% if item.technology %}<p class="technology-line"><strong>Proposed technology</strong> {{ item.technology }}</p>{% endif %}
+  {% for heading, copy in item.sections %}<section{% if bucket == 'services' %} class="service-row"{% endif %}><h2>{{ heading }}</h2>
+    {% if heading == 'Proposed architecture' %}<ol class="architecture-steps">
+      {% for step in copy.rstrip('.').split(' → ') %}<li>{{ step }}</li>{% endfor %}
+    </ol>{% else %}<p>{{ copy }}</p>{% endif %}</section>{% endfor %}
+  {% if service %}<p>Related solution · <a href="{{ url_for('service_detail', slug=service.slug) }}">{{ service.title }}</a></p>{% endif %}
+  {% if bucket != 'blog' %}<a class="button primary" href="{{ url_for('contact', service=service.slug if service else item.slug) }}">Discuss this with us {{ icon('arrow') }}</a>{% endif %}
+</article>
+{% if bucket == 'services' %}<section class="band"><div class="wrap section"><h2>From idea to pilot</h2>{{ process(approach) }}</div></section>{% endif %}
+{% if projects %}<section class="wrap section related"><h2>Related case studies</h2><div class="work-grid">{% for project in projects %}{{ card(project, 'portfolio') }}{% endfor %}</div></section>{% endif %}
+{% if related %}<section class="band"><div class="wrap section related"><h2>Related {{ 'articles' if bucket == 'blog' else 'examples' if bucket in ['portfolio','events'] else 'solutions' }}</h2><div class="editorial-grid">{% for other in related %}{{ card(other, bucket) }}{% endfor %}</div></div></section>{% endif %}
+{% endblock %}

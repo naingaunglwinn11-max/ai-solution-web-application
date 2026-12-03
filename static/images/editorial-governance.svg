@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+<title>A review path for AI</title><rect width="960" height="600" fill="#12254c"/>
+<path d="M0 113h960m0 343H0" stroke="#6382bd"/>
+<text x="70" y="77" fill="white" font-size="35" font-family="Arial,sans-serif" font-weight="700">A review path for AI</text>
+<text x="890" y="76" text-anchor="end" fill="#b7d8ef" font-size="19" font-family="Arial,sans-serif">EDITORIAL DIAGRAM</text>
+<g fill="none" stroke="#79e3f7" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><circle cx="480" cy="284" r="113"/><path d="M425 288l39 39 77-89"/><path d="M365 284H240m355 0h126"/></g>
+<g fill="#f5f7fa" text-anchor="middle" font-size="26" font-family="Arial,sans-serif">
+<text x="200" y="532">Limit inputs</text><text x="480" y="532">Human review</text><text x="760" y="532">Document change</text>
+</g></svg>

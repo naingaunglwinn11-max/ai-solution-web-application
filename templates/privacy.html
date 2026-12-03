@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% from 'components.html' import intro %}
+{% block title %}Demo privacy | AI-Solution{% endblock %}
+{% block content %}
+{{ intro('Privacy', 'Using the demonstration', 'Use fictional details to explore these workflows.') }}
+<div class="wrap section prose"><h2>What is stored</h2><p>Enquiry details are available to the administrator. A review’s display name, optional company or role, rating and message become public only after approval. The review email stays private.</p><h2>How records are used</h2><p>Records support the local demo. An administrator can delete enquiries and reviews or take a review off the public page. The demo does not use visitor tracking.</p></div>
+{% endblock %}

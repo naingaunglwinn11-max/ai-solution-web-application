@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% from 'components.html' import filter_field, icon, intro %}
+{% block title %}Search | AI-Solution{% endblock %}
+{% block content %}
+{{ intro('Discover', 'Search AI Solutions', 'Find public solutions, case studies, events and articles.') }}
+<div class="wrap section prose">
+  <form method="get" action="{{ url_for('search') }}" class="filters filters-single">
+    {% call filter_field('search', 'Search the site', 'search') %}
+      <input type="search" id="search" name="q" value="{{ query }}" maxlength="100" placeholder="Search by topic or title">
+    {% endcall %}
+    <button class="button primary">Search {{ icon('arrow') }}</button>
+  </form>
+  <h2>Search results</h2>
+  {% include 'search_results.html' %}
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% if query %}
+{% if results %}
+<p class="small-meta">{{ results|length }} {{ 'preview ' if overlay|default(false) else '' }}{{ 'result' if results|length == 1 else 'results' }}</p>
+{% for bucket, title in section_names.items() %}
+  {% set category_items = results|selectattr(0, 'equalto', bucket)|list %}
+  {% if category_items %}
+    <section class="search-group"><h3>{{ title }}</h3>
+    <ul class="search-results">{% for group, item in category_items %}<li><a class="heading-link" href="{{ url_for(detail_routes[group], slug=item.slug) }}">{{ item.title }}</a><p>{{ item.summary }}</p></li>{% endfor %}</ul>
+    </section>
+  {% endif %}
+{% endfor %}
+{% if overlay|default(false) %}<a class="button outline" href="{{ url_for('search', q=query) }}">Open full results</a>{% endif %}
+{% else %}<p class="empty">No published results for “{{ query }}”. Try another term.</p>{% endif %}
+{% else %}<p>Try automation, assistant or analytics.</p>{% endif %}

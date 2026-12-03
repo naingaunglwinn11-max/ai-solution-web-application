@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
+<title>Bounded process automation</title><rect width="960" height="600" fill="#12254c"/>
+<path d="M0 113h960m0 343H0" stroke="#6382bd"/>
+<text x="70" y="77" fill="white" font-size="35" font-family="Arial,sans-serif" font-weight="700">Bounded process automation</text>
+<text x="890" y="76" text-anchor="end" fill="#b7d8ef" font-size="19" font-family="Arial,sans-serif">EDITORIAL DIAGRAM</text>
+<g fill="none" stroke="#79e3f7" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M208 268h140m264 0h140M348 268l96-84h76l92 84-92 84h-76z"/><path d="M481 352v70h-161l-43-38"/></g>
+<g fill="#f5f7fa" text-anchor="middle" font-size="26" font-family="Arial,sans-serif">
+<text x="200" y="532">Check input</text><text x="480" y="532">Run the task</text><text x="760" y="532">Verify result</text>
+</g></svg>

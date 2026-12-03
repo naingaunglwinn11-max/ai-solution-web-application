@@ -1,0 +1,33 @@
+{% extends 'admin_shell.html' %}
+{% from 'components.html' import badge, filter_field, icon %}
+{% block title %}{{ kind|capitalize }} #{{ record.id }} | AI-Solution{% endblock %}
+{% block admin_content %}
+<p class="eyebrow">{{ kind|capitalize }} #{{ record.id }}</p><h1>{{ record.name }}</h1>
+{% if kind == 'enquiry' %}
+  <dl class="record-data"><dt>Status</dt><dd>{{ badge(record.status, inquiry_statuses[record.status]) }}</dd><dt>Email</dt><dd>{{ record.email }}</dd><dt>Phone</dt><dd>{{ record.phone or '—' }}</dd><dt>Company</dt><dd>{{ record.company or '—' }}</dd><dt>Country</dt><dd>{{ record.country or '—' }}</dd><dt>Job title</dt><dd>{{ record.job_title or '—' }}</dd></dl>
+  <h2>Enquiry</h2><p class="record-copy">{{ record.message }}</p>
+  <form class="filters filters-single" method="post" action="{{ url_for('update_enquiry', record_id=record.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% call filter_field('update-status', 'Update status', 'chevron') %}
+      <select id="update-status" name="status">{% for key, label in inquiry_statuses.items() %}<option value="{{ key }}"{% if key == record.status %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+    {% endcall %}
+    <button class="button primary">Save status</button>
+  </form>
+  {% set delete_url = url_for('delete_inquiry', inquiry_id=record.id) %}
+{% else %}
+  <dl class="record-data"><dt>Status</dt><dd>{{ badge(record.status, record.status) }}</dd><dt>Rating</dt><dd>{{ record.rating }} of 5</dd><dt>Private email</dt><dd>{{ record.email or 'Legacy review' }}</dd><dt>Company or role</dt><dd>{{ record.company or '—' }}</dd></dl>
+  <h2>Review</h2><p class="record-copy">{{ record.content }}</p>
+  <div class="actions">
+    {% for end, label, show in [('approve_review','Approve', not record.approved),('unpublish_review','Unpublish', record.approved),('reject_review','Reject', not record.rejected)] %}
+    {% if show %}<form method="post" action="{{ url_for(end, review_id=record.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button {{ 'primary' if end == 'approve_review' else 'outline' }}">{{ label }}</button></form>{% endif %}
+    {% endfor %}
+  </div>
+  {% set delete_url = url_for('delete_review', review_id=record.id) %}
+{% endif %}
+<details class="delete-options">
+  <summary>Delete this {{ kind }} {{ icon('chevron') }}</summary><p>This permanently removes the record from the database.</p>
+  <form method="post" action="{{ delete_url }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label class="confirm"><input type="checkbox" name="confirm" value="yes" required> Confirm permanent deletion</label><button class="button danger">Delete {{ kind }}</button>
+  </form>
+</details>
+{% endblock %}

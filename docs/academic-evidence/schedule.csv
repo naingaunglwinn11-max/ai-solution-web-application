@@ -1,0 +1,42 @@
+task_id,task,row_type,estimated_hours,estimated_start,estimated_end,recorded_actual_start,recorded_actual_end,deliverable_as_written
+1.0,"Project Initiation, Planning & Analysis",phase,44,2025-10-14,2025-10-30,2025-10-14,2025-10-30,Approved requirement specification document and signed client approval
+1.1,"Internal project preparation: set up project repository, templates, tools, and initial environment",task,8,2025-10-14,2025-10-16,2025-10-14,2025-10-16,"Repository, folder structure, templates, dev environment setup guide"
+1.2,"Conduct initial client kick-off meeting: discuss project goals, high-level requirements, expectations, and timeline (Client Meeting 1 – Initial Kick-off)",task,4,2025-10-23,2025-10-23,2025-10-23,2025-10-23,"Signed meeting minutes, action points, agreed project scope"
+1.3,Gather initial requirements and project expectations,task,7,2025-10-24,2025-10-25,2025-10-24,2025-10-25,"Raw requirement notes, user stories, key client expectations"
+1.4,"Define project objectives, deliverables, and success criteria",task,5,2025-10-26,2025-10-27,2025-10-26,2025-10-27,"Documented objectives, measurable deliverables, success criteria"
+1.5,"Identify risks, constraints, and assumptions",task,5,2025-10-28,2025-10-29,2025-10-28,2025-10-29,"Risk register, constraints list, assumptions document"
+1.6,Analyze client requirements in detail,task,5,2025-10-29,2025-10-29,2025-10-29,2025-10-29,Detailed requirement analysis report with priority matrix
+1.7,Define functional and non-functional requirements,task,3,2025-10-29,2025-10-30,2025-10-30,2025-10-30,Structured functional & non-functional requirements document
+1.8,Develop project plan with milestones and resource allocation,task,2,2025-10-30,2025-10-30,2025-10-30,2025-10-30,"Project timeline, milestones, resource assignment table"
+1.9,Feasibility analysis and plan validation with client,task,2,2025-10-30,2025-10-30,2025-10-30,2025-10-30,"Feasibility study report including tech options and recommendations, validated project plan with client approval"
+1.10,Finalize and obtain client sign-off on requirement specification,task,3,2025-10-30,2025-10-30,2025-10-30,2025-10-30,Signed requirement specification document
+2.0,Design & Architecture,phase,42,2025-10-31,2025-12-15,2025-10-31,2025-12-15,"Approved interactive prototype, design standards, database diagrams"
+2.1,Create site structure and navigation flow,task,6,2025-10-31,2025-11-04,2025-10-31,2025-11-04,"Sitemap diagram, navigation map, page hierarchy document"
+2.2,Develop wireframes and UI mockups for key pages,task,13,2025-11-05,2025-11-14,2025-11-05,2025-11-14,"Wireframes for all major pages, user interaction notes"
+2.3,"Develop UI mockups including color schemes, typography, and iconography",task,7,2025-11-15,2025-11-20,2025-11-15,2025-11-20,"UI style guide including colors, fonts, icons, and sample components"
+2.4,"Design database schema, data flow diagrams, and table relationships",task,8,2025-11-21,2025-11-27,2025-11-21,2025-11-27,"ER diagrams, data flow diagrams, relational table design"
+2.5,Define responsive and accessibility design standards,task,4,2025-11-28,2025-11-30,2025-11-28,2025-11-30,"Accessibility checklist, responsive design guidelines"
+2.6,Finalize interactive prototype internally for review (internal preparation before client review),task,4,2025-12-01,2025-12-15,2025-12-01,2025-12-15,Final interactive prototype ready for internal evaluation
+3.0,Development,phase,70,2025-11-16,2025-12-16,2025-11-16,2025-12-16,"Fully developed system with backend, frontend, forms, admin panel"
+3.1,"Set up development environment (VS Code, Flask, MySQL)",task,4,2025-11-16,2025-11-18,2025-11-16,2025-11-18,"Configured dev environment, ready for coding"
+3.2,"Implement frontend (HTML, CSS, JavaScript, Bootstrap)",task,25,2025-11-19,2025-12-05,2025-11-19,2025-12-05,"Completed frontend pages with layout, navigation, and UI interactions"
+3.3,"Implement backend (Flask routing, templates, database integration)",task,25,2025-12-06,2025-12-12,2025-12-06,2025-12-12,"Backend services, routes, database integration, authentication"
+3.4,"Develop contact form, inquiry handling, and customer data management",task,4,2025-12-13,2025-12-14,2025-12-13,2025-12-14,Functional forms with validation and database integration
+3.5,Build secure admin dashboard with authentication and role management,task,4,2025-12-14,2025-12-15,2025-12-14,2025-12-15,Admin panel with role-based access and dashboards
+3.6,"Implement HTTPS security, password hashing, and data validation",task,2,2025-12-15,2025-12-15,2025-12-15,2025-12-15,Secured system with encrypted passwords and input validation
+3.7,Internal review and verification of all features against requirements,task,2,2025-12-15,2025-12-16,2025-12-15,2025-12-16,Verified all features and documented issues/fixes
+3.8,"Client Meeting 2 – Design Approval: review fully developed design and prototype, provide approval and feedback",task,4,2025-12-16,2025-12-16,2025-12-16,2025-12-16,Approved design & prototype confirmation
+4.0,Testing & Quality Assurance,phase,24,2025-12-17,2025-12-22,2025-12-17,2025-12-22,Complete QA report and verified system functionality
+4.1,Conduct functional testing of all pages and forms,task,8,2025-12-17,2025-12-18,2025-12-17,2025-12-18,Functional test results and bug list
+4.2,"Perform usability, performance, and security testing",task,6,2025-12-19,2025-12-20,2025-12-19,2025-12-20,"QA report including usability, performance, and security testing results"
+4.3,Test responsiveness across multiple devices,task,4,2025-12-21,2025-12-21,2025-12-21,2025-12-21,Screenshots and validation notes for responsiveness
+4.4,Verify cross-browser compatibility,task,2,2025-12-21,2025-12-21,2025-12-21,2025-12-21,Cross-browser test results
+4.5,"Debug and fix issues, retest to confirm resolution",task,4,2025-12-22,2025-12-22,2025-12-22,2025-12-22,Stable system ready for handover
+5.0,Deployment & Client Handover (Local Environment),phase,20,2025-12-23,2025-12-30,2025-12-23,2025-12-30,Local system setup and complete documentation for delivery
+5.1,Prepare deployment build for local environment,task,4,2025-12-23,2025-12-24,2025-12-23,2025-12-24,Local build ready to run on client machine
+5.2,Prepare deployment notes & technical documentation,task,4,2025-12-25,2025-12-26,2025-12-25,2025-12-26,"Installation guide, technical deployment notes, and user instructions"
+5.3,Configure system for local environment testing,task,2,2025-12-27,2025-12-27,2025-12-27,2025-12-27,Local environment fully configured and operational
+5.4,Conduct internal verification of local system,task,2,2025-12-28,2025-12-28,2025-12-28,2025-12-28,Verified local functionality and configuration report
+5.5,Create troubleshooting & FAQ guide for local setup,task,2,2025-12-28,2025-12-29,2025-12-28,2025-12-29,"Troubleshooting guide, FAQs, and common issues documentation"
+5.6,Conduct client training session for local system,task,2,2025-12-29,2025-12-29,2025-12-29,2025-12-29,"Training notes, session recording, and demonstration"
+5.7,"Client Meeting 3 – Deployment, Documentation, and Handover: demonstrate local system, provide documentation, obtain formal client approval",task,4,2026-01-01,2026-01-01,2026-01-01,2026-01-01,"Handover demonstration, approved documentation, client sign-off"

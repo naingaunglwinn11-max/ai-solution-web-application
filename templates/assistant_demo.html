@@ -1,0 +1,25 @@
+{% from 'components.html' import icon %}
+<section class="assistant-panel" id="assistant-demo" aria-labelledby="assistant-title" data-assistant>
+  <header class="assistant-toolbar">
+    <div class="assistant-brand"><span>AI Solutions.</span><div><h2 id="assistant-title">Workplace Assistant</h2><p>Predefined replies run locally in your browser.</p></div></div>
+    <button class="tool-button" type="button" data-assistant-reset hidden>{{ icon('reset') }} Reset</button>
+  </header>
+  <div class="assistant-body">
+    <div class="assistant-options">
+      <h3>Explore a scenario</h3>
+      <div class="scenario-list">
+      {% for label, question, answer, service in scenarios %}
+        <button class="scenario" type="button" aria-pressed="false" data-scenario="{{ loop.index0 }}" hidden><span>{{ label }}</span>{{ icon('arrow') }}</button>
+      {% endfor %}
+      </div>
+      <noscript><p>Enable JavaScript to try the demo or <a href="{{ url_for('service_detail', slug='virtual-assistants') }}">read about the assistant concept</a>.</p></noscript>
+    </div>
+    <div class="conversation" data-conversation>
+      <p class="assistant-speaker">AI Solutions Assistant</p><p class="message assistant-welcome">How could we make your workday easier? Choose a workplace scenario to see how the assistant would respond.</p>
+      <div data-assistant-output aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </div>
+  {% for label, question, answer, service in scenarios %}
+    <template><p class="message question">{{ question }}</p><p class="assistant-speaker">AI Solutions Assistant</p><div class="message answer"><p>{{ answer }}</p><a href="{{ url_for('service_detail', slug=service) }}">Explore the related solution {{ icon('arrow') }}</a></div></template>
+  {% endfor %}
+</section>

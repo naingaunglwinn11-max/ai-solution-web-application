@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% from 'components.html' import card, cover, filter_field, icon, intro, pages, service_index with context %}
+{% block title %}{{ title }} | AI-Solution{% endblock %}
+{% block content %}
+{{ intro({'services': 'Capabilities', 'portfolio': 'Illustrative case studies', 'blog': 'Editorial'}[bucket], title, description) }}
+<section class="wrap section listing-{{ bucket }}">
+  {% if featured %}<aside class="featured editorial-feature">
+    {{ cover(featured, 'hero') }}
+    <div class="feature-copy">
+      <p class="eyebrow">Featured article <span aria-hidden="true">·</span> {{ featured.minutes }} min read</p>
+      <h2><a class="heading-link" href="{{ url_for('blog_detail', slug=featured.slug) }}">{{ featured.title }}</a></h2>
+      <p>{{ featured.summary }}</p>
+      <a class="text-action" href="{{ url_for('blog_detail', slug=featured.slug) }}">Read the article {{ icon('external') }}</a>
+    </div>
+  </aside>{% endif %}
+  {% if bucket == 'portfolio' and page == 1 and not query and not category %}
+    <div class="industry-index"><p class="eyebrow">Applications</p><p>{{ industries|map(attribute=0)|join(' · ') }}</p></div>
+  {% endif %}
+  <form class="filters filters-catalog" method="get" action="{{ url_for(bucket) }}">
+    {% call filter_field('filter-q', 'Search ' ~ title|lower, 'search') %}
+      <input type="search" id="filter-q" name="q" value="{{ query }}" maxlength="100" placeholder="{{ {'services':'Search by capability', 'portfolio':'Search by project or technology', 'blog':'Search by topic or title'}[bucket] }}">
+    {% endcall %}
+    {% call filter_field('category', 'Category', 'chevron') %}
+      <select id="category" name="category"><option value="">All categories</option>{% for value in categories %}<option{% if value == category %} selected{% endif %}>{{ value }}</option>{% endfor %}</select>
+    {% endcall %}
+    <button class="button primary">Apply filters {{ icon('arrow') }}</button>
+  </form>
+  <div class="results-bar">
+    <h2 class="results-title">{{ count }} {{ 'result' if count == 1 else 'results' }}</h2>
+    {% if query or category %}<a class="text-action" href="{{ url_for(bucket) }}">Clear filters</a>{% endif %}
+  </div>
+  {% if items %}
+    {% if bucket == 'services' %}
+      {{ service_index(items, 'catalog-services') }}
+    {% else %}
+      <div class="{{ 'work-grid portfolio-list' if bucket == 'portfolio' else 'editorial-grid article-list' }}">{% for item in items %}{{ card(item, bucket) }}{% endfor %}</div>
+    {% endif %}
+  {% else %}<p class="empty">No matching results. Try a different term or clear your filters.</p>{% endif %}
+  {{ pages(page, page_count, {'q': query, 'category': category}) }}
+</section>
+{% endblock %}

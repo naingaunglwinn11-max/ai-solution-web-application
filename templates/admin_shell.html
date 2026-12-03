@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="wrap section admin-layout">
+  <aside class="admin-sidebar">
+    <nav aria-label="Administration">
+      <a href="{{ url_for('admin_dashboard') }}"{% if request.endpoint in ('admin_dashboard', 'enquiry_detail') %} aria-current="page"{% endif %}>Enquiries</a>
+      <a href="{{ url_for('admin_reviews') }}"{% if request.endpoint in ('admin_reviews', 'review_detail') %} aria-current="page"{% endif %}>Reviews</a>
+    </nav>
+    <form method="post" action="{{ url_for('admin_logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button outline">Sign out</button></form>
+  </aside>
+  <div class="admin-main">{% block admin_content %}{% endblock %}</div>
+</section>
+{% endblock %}

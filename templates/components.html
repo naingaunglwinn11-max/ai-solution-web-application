@@ -1,0 +1,137 @@
+{% macro intro(label, title, summary) %}
+<section class="page-hero"><div class="wrap"><p class="eyebrow">{{ label }}</p><h1>{{ title }}</h1><p class="lead">{{ summary }}</p></div></section>
+{% endmacro %}
+
+{% macro card(item, bucket) %}
+<article class="card card-{{ bucket }}">
+  {{ cover(item) }}
+  <div class="card-body"><p class="eyebrow">{{ item.category }}{% if bucket == 'blog' %} · {{ item.minutes }} min read{% endif %}</p><h3><a class="heading-link" href="{{ url_for(detail_routes[bucket], slug=item.slug) }}">{{ item.title }}</a></h3><p>{{ item.summary }}</p>{% if item.technology %}<p class="small-meta">{{ item.technology }}</p>{% endif %}</div>
+</article>
+{% endmacro %}
+
+{% macro control(name='') -%}
+<span class="control-shell{% if name %} control-shell-{{ name }}{% endif %}">
+  {{ caller() }}
+  {% if name %}{{ icon(name) }}{% endif %}
+</span>
+{%- endmacro %}
+
+{% macro filter_field(id, label, adornment='') -%}
+<div class="field">
+  <label for="{{ id }}">{{ label }}</label>
+  {% set markup = caller() %}
+  {% call control(adornment) %}{{ markup }}{% endcall %}
+</div>
+{%- endmacro %}
+
+{% macro field(input, extra='') %}
+<div class="field">
+  <label for="{{ input.id }}">{{ input.label.text }}{% if input.flags.required %}<span aria-hidden="true"> *</span>{% endif %}</label>
+  {% if extra %}<p id="{{ input.id }}-hint" class="field-hint">{{ extra }}</p>{% endif %}
+  {% set described = ((input.id ~ '-hint ') if extra else '') ~ ((input.id ~ '-error') if input.errors else '') %}
+  {% call control('chevron' if input.type == 'SelectField' else '') %}
+    {{ input(aria_invalid='true' if input.errors else 'false', aria_describedby=described|trim if described else false) }}
+  {% endcall %}
+  {% if input.errors %}<p class="field-error" role="alert" id="{{ input.id }}-error">{{ input.errors|join(' ') }}</p>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro pages(current, count, arguments={}) %}
+{% if count > 1 %}
+<nav class="pagination" aria-label="Pagination">
+  {% if current > 1 %}<a href="{{ url_for(request.endpoint, page=current-1, **arguments) }}" rel="prev">{{ icon('previous') }} Previous</a>{% endif %}
+  <span aria-current="page">Page {{ current }} of {{ count }}</span>
+  {% if current < count %}<a href="{{ url_for(request.endpoint, page=current+1, **arguments) }}" rel="next">Next {{ icon('arrow') }}</a>{% endif %}
+</nav>
+{% endif %}
+{% endmacro %}
+
+{% macro review_card(review) %}
+<article class="review-card card-body">
+  <span class="stars" aria-hidden="true">{% for rating in range(5) %}{{ icon('star-fill' if rating < review.rating else 'star') }}{% endfor %}</span>
+  <span class="sr-only">{{ review.rating }} of 5 stars</span>
+  <blockquote>{{ review.content }}</blockquote>
+  <p><strong>{{ review.name }}</strong>{% if review.company %} · {{ review.company }}{% endif %}</p>
+</article>
+{% endmacro %}
+
+{% macro icon(name) -%}
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{% if name == 'arrow' %}<path d="M4 12h15m-6-6 6 6-6 6"/>
+{% elif name == 'previous' %}<path d="M20 12H5m6-6-6 6 6 6"/>
+{% elif name in ('star','star-fill') %}<path{% if name == 'star-fill' %} fill="currentColor"{% endif %} d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/>
+{% elif name == 'external' %}<path d="M6 18 18 6M8 6h10v10"/>
+{% elif name == 'chevron' %}<path d="m6 9 6 6 6-6"/>
+{% elif name == 'search' %}<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/>
+{% elif name == 'menu' %}<path d="M4 6h16M4 12h16M4 18h16"/>
+{% elif name == 'close' %}<path d="m6 6 12 12M18 6 6 18"/>
+{% elif name == 'expand' %}<path d="M14 4h6v6M20 4l-6 6M10 20H4v-6m0 6 6-6"/>
+{% elif name == 'reset' %}<path d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6"/>
+{% endif %}
+</svg>
+{%- endmacro %}
+
+{% macro wordmark() -%}
+<a class="wordmark" href="{{ url_for('home') }}" aria-label="AI Solutions home">AI Solutions.</a>
+{%- endmacro %}
+
+{% macro sources(photo) -%}
+{% for width in photo.widths %}{{ url_for('static', filename='images/editorial/' ~ photo.name ~ '-' ~ width ~ '.webp') }} {{ width }}w{{ ', ' if not loop.last }}{% endfor %}
+{%- endmacro %}
+
+{% macro photograph(photo, sizes, mode='lazy', alt=none) -%}
+<img class="photograph" src="{{ url_for('static', filename=photo.asset) }}" srcset="{{ sources(photo) }}" sizes="{{ sizes }}"
+  width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt if alt is none else alt }}"
+  {% if mode == 'hero' %}fetchpriority="high"{% elif mode == 'lazy' %}loading="lazy"{% endif %}>
+{%- endmacro %}
+
+{% macro cover(item, mode='card') -%}
+{% if item.photo %}
+  {% set sizes = '(max-width: 55rem) 43vw, 390px' if item.photo.width < item.photo.height else '(max-width: 55rem) 92vw, 680px' %}
+  {{ photograph(item.photo, sizes, mode if mode == 'hero' else 'lazy') }}
+{% else %}
+{% set photo_width = 768 if item.image in ['photo-automation', 'photo-strategy', 'photo-prototype'] else 512 %}
+{% set square = not item.image.startswith(('photo-', 'event-', 'case-', 'editorial-')) %}
+<img class="entry-cover entry-cover-{{ mode }}" src="{{ url_for('static', filename=item.asset) }}"
+  {% if item.image.startswith(('photo-', 'event-')) %}srcset="{{ url_for('static', filename=item.asset.replace('.webp', '-small.webp')) }} 400w, {{ url_for('static', filename=item.asset) }} {{ photo_width }}w" sizes="{{ '(max-width: 768px) 92vw, 520px' if mode == 'hero' else '(max-width: 600px) 92vw, 420px' }}"{% endif %}
+  {% set width = 512 if square else photo_width if item.image.startswith(('photo-', 'event-')) else 960 %}
+  width="{{ width }}" height="{{ width if square else width * 5 // 8 }}"
+  {% if mode == 'card' %}loading="lazy"{% else %}fetchpriority="high"{% endif %} alt="">
+{% endif %}
+{%- endmacro %}
+
+{% macro process(steps) -%}
+<ol class="process-track">
+  {% for title, copy in steps %}<li><span class="process-number" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span><h3>{{ title }}</h3><p>{{ copy }}</p></li>{% endfor %}
+</ol>
+{%- endmacro %}
+
+{% macro service_index(entries, id) -%}
+<div class="service-index" id="{{ id }}" data-services>
+  <div class="service-chooser" role="group" aria-label="Select a solution" hidden>
+    {% for item in entries %}
+      <button class="service-switch" type="button" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="{{ id }}-{{ item.slug }}">
+        <span class="service-number" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span><span>{{ item.title }}</span>{{ icon('external') }}
+      </button>
+    {% endfor %}
+  </div>
+  <div class="service-panels">
+    {% for item in entries %}
+      <details class="service-option" name="{{ id }}-list"{% if loop.first %} open{% endif %}>
+        <summary class="service-switch"><span class="service-number" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span><span>{{ item.title }}</span>{{ icon('chevron') }}</summary>
+        <div class="service-selection" id="{{ id }}-{{ item.slug }}">
+          <div class="service-frame">{{ cover(item) }}</div>
+          <div class="service-copy">
+            <h3>{{ item.title }}</h3><p>{{ item.summary }}</p>
+            <a class="text-action" href="{{ url_for('service_detail', slug=item.slug) }}">Explore {{ item.title }} {{ icon('external') }}</a>
+          </div>
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro badge(status, label) -%}
+<span class="badge" data-status="{{ status|lower }}">{{ label }}</span>
+{%- endmacro %}

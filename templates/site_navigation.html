@@ -1,0 +1,47 @@
+{% from 'components.html' import control, wordmark, icon %}
+<header class="site-header">
+  <nav class="site-nav wrap" aria-label="Main navigation">
+    {{ wordmark() }}
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-links">{{ icon('menu') }} Menu</button>
+    <ul class="site-links" id="site-links">
+      <li><details class="nav-drop"{% if request.endpoint == 'services' or request.path.startswith('/services/') %} data-current{% endif %}><summary>Solutions {{ icon('chevron') }}</summary>
+        <div class="nav-panel">
+          <a class="nav-overview" href="{{ url_for('services') }}"{% if request.endpoint == 'services' %} aria-current="page"{% endif %}>All solutions {{ icon('arrow') }}</a>
+          <div class="nav-columns">{% for entry in catalog.services %}<a href="{{ url_for('service_detail', slug=entry.slug) }}"{% if request.path == url_for('service_detail', slug=entry.slug) %} aria-current="page"{% endif %}>{{ entry.title }}</a>{% endfor %}</div>
+          <a class="nav-feature" href="{{ url_for('home', _anchor='assistant-demo') }}">Try the assistant demo {{ icon('arrow') }}</a>
+        </div>
+      </details></li>
+      <li><details class="nav-drop"{% if request.endpoint == 'portfolio' or request.path.startswith('/portfolio/') %} data-current{% endif %}><summary>Our Work {{ icon('chevron') }}</summary>
+        <div class="nav-panel">
+          <a class="nav-overview" href="{{ url_for('portfolio') }}"{% if request.endpoint == 'portfolio' %} aria-current="page"{% endif %}>All case studies {{ icon('arrow') }}</a>
+          <div class="nav-columns">{% for entry in catalog.portfolio[:3] %}<a href="{{ url_for('portfolio_detail', slug=entry.slug) }}"{% if request.path == url_for('portfolio_detail', slug=entry.slug) %} aria-current="page"{% endif %}>{{ entry.title }}</a>{% endfor %}</div>
+          <div class="nav-tags">{% for category in portfolio_categories %}<a href="{{ url_for('portfolio', category=category) }}">{{ category }}</a>{% endfor %}</div>
+          <a class="nav-feature" href="{{ url_for('home', _anchor='industries') }}">Industries and applications {{ icon('arrow') }}</a>
+        </div>
+      </details></li>
+      <li><details class="nav-drop"{% if request.endpoint == 'blog' or request.path.startswith('/blog/') %} data-current{% endif %}><summary>Insights {{ icon('chevron') }}</summary>
+        <div class="nav-panel">
+          <a class="nav-overview" href="{{ url_for('blog') }}"{% if request.endpoint == 'blog' %} aria-current="page"{% endif %}>All articles {{ icon('arrow') }}</a>
+          <div class="nav-columns">{% for category in article_categories %}<a href="{{ url_for('blog', category=category) }}">{{ category }}</a>{% endfor %}</div>
+          <a class="nav-feature" href="{{ url_for('gallery', _anchor='events') }}">Events and workshops {{ icon('arrow') }}</a>
+        </div>
+      </details></li>
+      {% for endpoint, label in [('about','About'),('gallery','Gallery')] %}
+      <li><a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% endif %}>{{ label }}</a></li>
+      {% endfor %}
+      <li><a class="nav-search" data-open-search href="{{ url_for('search') }}">{{ icon('search') }} <span>Search</span></a></li>
+      <li><a class="nav-contact button" href="{{ url_for('contact') }}">Contact {{ icon('external') }}</a></li>
+    </ul>
+  </nav>
+</header>
+<dialog class="overlay search-overlay" id="site-search" aria-labelledby="search-dialog-title">
+  <div class="overlay-head"><h2 id="search-dialog-title">Search AI Solutions</h2><button type="button" class="icon-button" data-close-dialog aria-label="Close search">{{ icon('close') }}</button></div>
+  <form class="overlay-form filters filters-single" action="{{ url_for('search') }}" method="get" data-overlay-search>
+    <div class="field">
+      <label class="sr-only" for="overlay-query">Search the site</label>
+      {% call control('search') %}<input id="overlay-query" type="search" name="q" maxlength="100" placeholder="Search solutions, projects and articles" required autofocus>{% endcall %}
+    </div>
+    <button class="button primary" type="submit">Search</button>
+  </form>
+  <div class="overlay-results" data-overlay-results aria-live="polite"></div>
+</dialog>

@@ -1,8 +1,33 @@
 {% extends 'base.html' %}
-
-{% block title %}Page Name - AI Solutions{% endblock %}
-
+{% from 'components.html' import icon, intro, photograph, process %}
+{% block title %}About | AI-Solution{% endblock %}
 {% block content %}
-<h1>About Us</h1>
-<p>Content for Page Name goes here.</p>
+{{ intro('About', 'Technology shaped around people.', 'The AI Solutions coursework company was conceived in Sunderland to improve digital employee experiences across industries.') }}
+<section class="wrap section about-image-split">
+  <figure class="about-intro-photo">
+    {{ photograph(office, '(max-width: 44rem) 83vw, 530px') }}
+    <figcaption>Illustrative workspace photograph</figcaption>
+  </figure>
+  <div class="editorial-copy">
+    <p class="eyebrow">Mission and vision</p>
+    <h2>Make everyday work easier.</h2>
+    <p>Our mission is to simplify operations and support employees through intelligent automation, readily available guidance and affordable prototypes. The original company concept proposed secure and scalable tools so organisations could start small and extend an approach once it was useful.</p>
+    <p>Digital workplaces should help people find what they need, see who owns the next step and reach a person when the system cannot help.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap section editorial-split">
+    <div class="editorial-copy"><p class="eyebrow">Responsible delivery</p><h2>Start with evidence and a way to recover.</h2><p>Define who can see information, how exceptions reach people and when a pilot should be stopped. Test the main journey and the failure path using approved or fictional fixtures before adding more services.</p><a class="text-action" href="{{ url_for('services') }}">Explore capabilities {{ icon('external') }}</a></div>
+    <figure>
+      {{ photograph(workplace, '(max-width: 44rem) 92vw, 660px') }}
+      <figcaption>Illustrative editorial photograph</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="wrap section"><h2>Our development approach</h2>{{ process(approach) }}</section>
+<section class="band"><div class="wrap section editorial-split">
+  <div><p class="eyebrow">Coursework background</p><h2>The fictional company scenario.</h2><p>The original site outlined four fictional team roles: founder and CEO, technology lead, lead developer and design lead.</p></div>
+  <details class="history-details"><summary>Read the original scenario figures</summary><p>The historical homepage used these fictional example figures.</p>
+  <dl><div><dt>Uptime</dt><dd>99.9%</dd></div><div><dt>Industries supported</dt><dd>50+</dd></div><div><dt>Support availability</dt><dd>24/7</dd></div><div><dt>Prototypes delivered</dt><dd>100+</dd></div></dl></details>
+</div></section>
 {% endblock %}
